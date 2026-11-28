@@ -7,8 +7,7 @@ const ProductsList = () => {
   return (
     <div className='mt-12 grid gap-y-8'>
       {products.map((product) => {
-        const { title, price, image, company } = product.attributes;
-        const dollarsAmount = formatPrice(price);
+        const { title, price, image, company } = product;
         return (
           <Link
             key={product.id}
@@ -18,6 +17,7 @@ const ProductsList = () => {
             <img
               src={image}
               alt={title}
+              loading='lazy'
               className='h-24 w-24 rounded-lg sm:h-32 sm:w-32 object-cover group-hover:scale-105 transition duration-300'
             />
             <div className='ml-0 sm:ml-16'>
@@ -27,7 +27,7 @@ const ProductsList = () => {
               </h4>
             </div>
             <p className='font-medium ml-0 sm:ml-auto text-lg'>
-              {dollarsAmount}
+              {formatPrice(price)}
             </p>
           </Link>
         );

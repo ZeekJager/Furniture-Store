@@ -1,32 +1,32 @@
 import { useLoaderData } from "react-router-dom";
-import { formatPrice, customFetch, generateAmountOptions } from "../utils";
+import { formatPrice, generateAmountOptions } from "../utils";
+import { productQuery } from "../api/products";
 import { Link } from "react-router-dom";
 import { useState } from "react";
 import { useDispatch } from "react-redux";
 import { addItem } from "../features/cart/cartSlice";
 
-const singleProductQuery = (id) => {
-  return {
-    queryKey: ["singleProduct", id],
-    queryFn: () => customFetch(`/products/${id}`),
-  };
-};
-
 export const loader =
   (queryClient) =>
   async ({ params }) => {
-    const response = await queryClient.ensureQueryData(
-      singleProductQuery(params.id)
-    );
-
-    return { product: response.data.data };
+    const product = await queryClient.ensureQueryData(productQuery(params.id));
+    return { product };
   };
 
 const SingleProduct = () => {
   const { product } = useLoaderData();
-  const { image, title, price, description, colors, company } =
-    product.attributes;
-  const dollarsAmount = formatPrice(price);
+  const {
+    image,
+    title,
+    price,
+    originalPrice,
+    discount,
+    description,
+    colors,
+    company,
+    freeShipping,
+    stock,
+  } = product;
   const [productColor, setProductColor] = useState(colors[0]);
   const [amount, setAmount] = useState(1);
 
@@ -77,7 +77,23 @@ const SingleProduct = () => {
           <h4 className="text-xl text-neutral-content font-bold mt-2">
             {company}
           </h4>
-          <p className="mt-3 text-xl">{dollarsAmount}</p>
+          <p className="mt-3 text-xl flex items-center gap-x-3">
+            {formatPrice(price)}
+            {discount > 0 && (
+              <>
+                <span className="text-base line-through opacity-60">
+                  {formatPrice(originalPrice)}
+                </span>
+                <span className="badge badge-secondary">-{discount}%</span>
+              </>
+            )}
+          </p>
+          <div className="mt-3 flex gap-x-2">
+            {freeShipping && <span className="badge badge-outline">Free shipping</span>}
+            <span className="badge badge-ghost">
+              {stock > 0 ? `${stock} in stock` : "Out of stock"}
+            </span>
+          </div>
           <p className="mt-6 leading-8">{description}</p>
           {/* COLORS */}
           <div className="mt-6">
@@ -94,6 +110,8 @@ const SingleProduct = () => {
                       color === productColor && "border-2 border-secondary"
                     }`}
                     style={{ backgroundColor: color }}
+                    aria-label={`Colour ${color}`}
+                    aria-pressed={color === productColor}
                     onClick={() => setProductColor(color)}
                   ></button>
                 );
@@ -113,12 +131,16 @@ const SingleProduct = () => {
               value={amount}
               onChange={handleAmount}
             >
-              {generateAmountOptions(20)}
+              {generateAmountOptions(Math.min(stock, 20))}
             </select>
           </div>
           {/* CART BTN */}
           <div className="mt-10">
-            <button className="btn btn-secondary btn-md" onClick={addToCart}>
+            <button
+              className="btn btn-secondary btn-md"
+              onClick={addToCart}
+              disabled={stock < 1}
+            >
               Add To Cart
             </button>
           </div>

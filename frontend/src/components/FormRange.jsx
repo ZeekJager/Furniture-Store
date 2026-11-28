@@ -1,8 +1,9 @@
 import { formatPrice } from '../utils';
+import { MAX_PRICE } from '../api/products';
 import { useState } from 'react';
 const FormRange = ({ label, name, size, price }) => {
-  const step = 1000;
-  const maxPrice = 100000;
+  const step = 5000;
+  const maxPrice = MAX_PRICE;
   const [selectedPrice, setSelectedPrice] = useState(price || maxPrice);
 
   return (

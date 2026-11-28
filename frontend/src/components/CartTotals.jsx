@@ -19,9 +19,9 @@ const CartTotals = () => {
           <span>Shipping</span>
           <span className='font-medium'>{formatPrice(shipping)}</span>
         </p>
-        {/* Tax */}
+        {/* VAT */}
         <p className='flex justify-between text-xs border-b border-base-300 pb-2'>
-          <span>Tax</span>
+          <span>VAT (15%)</span>
           <span className='font-medium'>{formatPrice(tax)}</span>
         </p>
         {/* Order Total */}

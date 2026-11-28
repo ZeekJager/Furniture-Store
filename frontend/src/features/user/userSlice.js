@@ -1,5 +1,6 @@
 import { createSlice } from '@reduxjs/toolkit';
-import { toast } from 'react-toastify';
+
+const USER_KEY = 'deluxe-user';
 
 const themes = {
   winter: 'winter',
@@ -7,7 +8,7 @@ const themes = {
 };
 
 const getUserFromLocalStorage = () => {
-  return JSON.parse(localStorage.getItem('user')) || null;
+  return JSON.parse(localStorage.getItem(USER_KEY)) || null;
 };
 
 const getThemeFromLocalStorage = () => {
@@ -25,15 +26,16 @@ const userSlice = createSlice({
   name: 'user',
   initialState,
   reducers: {
+    // payload: { id, username, roles } from /auth/signin. The JWT is an
+    // HttpOnly cookie, so it is never stored in JavaScript-readable storage.
     loginUser: (state, action) => {
-      const user = { ...action.payload.user, token: action.payload.jwt };
-      state.user = user;
-      localStorage.setItem('user', JSON.stringify(user));
+      const { id, username, roles } = action.payload;
+      state.user = { id, username, roles };
+      localStorage.setItem(USER_KEY, JSON.stringify(state.user));
     },
     logoutUser: (state) => {
       state.user = null;
-      localStorage.removeItem('user');
-      toast.success('Logged out successfully');
+      localStorage.removeItem(USER_KEY);
     },
     toggleTheme: (state) => {
       const { dracula, winter } = themes;

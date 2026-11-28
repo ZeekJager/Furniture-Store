@@ -1,16 +1,21 @@
 import { createSlice } from '@reduxjs/toolkit';
 import { toast } from 'react-toastify';
 
+const CART_KEY = 'deluxe-cart';
+// Must match AppConstants.SHIPPING_FEE / TAX_RATE in the API so the order total agrees
+export const SHIPPING_FEE = 500;
+export const VAT_RATE = 0.15;
+
 const defaultState = {
   cartItems: [],
   numItemsInCart: 0,
   cartTotal: 0,
-  shipping: 500,
+  shipping: SHIPPING_FEE,
   tax: 0,
   orderTotal: 0,
 };
 const getCartFromLocalStorage = () => {
-  return JSON.parse(localStorage.getItem('cart')) || defaultState;
+  return JSON.parse(localStorage.getItem(CART_KEY)) || defaultState;
 };
 
 const cartSlice = createSlice({
@@ -31,8 +36,8 @@ const cartSlice = createSlice({
       cartSlice.caseReducers.calculateTotals(state);
       toast.success('Item added to cart');
     },
-    clearCart: (state) => {
-      localStorage.setItem('cart', JSON.stringify(defaultState));
+    clearCart: () => {
+      localStorage.setItem(CART_KEY, JSON.stringify(defaultState));
       return defaultState;
     },
     removeItem: (state, action) => {
@@ -54,9 +59,9 @@ const cartSlice = createSlice({
       toast.success('Cart updated');
     },
     calculateTotals: (state) => {
-      state.tax = 0.1 * state.cartTotal;
+      state.tax = VAT_RATE * state.cartTotal;
       state.orderTotal = state.cartTotal + state.shipping + state.tax;
-      localStorage.setItem('cart', JSON.stringify(state));
+      localStorage.setItem(CART_KEY, JSON.stringify(state));
     },
   },
 });

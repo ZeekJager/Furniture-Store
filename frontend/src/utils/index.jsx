@@ -1,17 +1,13 @@
-import axios from "axios";
+export { customFetch } from '../api/client';
 
-const productionUrl = "https://strapi-store-server.onrender.com/api";
-
-export const customFetch = axios.create({
-  baseURL: productionUrl,
-});
+// Prices are stored in Ethiopian birr by the API
 export const formatPrice = (price) => {
-  const birrAmounts = new Intl.NumberFormat("en-US", {
-    style: "currency",
-    currency: "ETB",
-  }).format((price * 10).toFixed(2));
-  return birrAmounts;
+  return new Intl.NumberFormat('en-US', {
+    style: 'currency',
+    currency: 'ETB',
+  }).format(price);
 };
+
 export const generateAmountOptions = (number) => {
   return Array.from({ length: number }, (_, index) => {
     const amount = index + 1;
