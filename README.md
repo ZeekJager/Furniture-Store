@@ -43,7 +43,14 @@ history is kept:
 - `Deluxe-Store-Backend` → `backend/`
 - `Deluxe-Store-Frontend` → `frontend/`
 
-Use `git log -- backend/` or `git log -- frontend/` to see one app's history.
+The imported commits recorded their files at the old repository's root, so
+`git log -- backend/` only shows commits made after the merge. To see an app's
+earlier history, follow the second parent of its import commit:
+
+```bash
+git log --oneline "$(git log --format=%H -1 --grep='into backend/')^2"
+git log --oneline "$(git log --format=%H -1 --grep='into frontend/')^2"
+```
 
 ## Credits
 
