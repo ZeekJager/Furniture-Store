@@ -7,6 +7,7 @@ import com.ecommerce.project.model.Category;
 import com.ecommerce.project.model.Product;
 import com.ecommerce.project.payload.CartDTO;
 import com.ecommerce.project.payload.ProductDTO;
+import com.ecommerce.project.payload.ProductFilter;
 import com.ecommerce.project.payload.ProductResponse;
 import com.ecommerce.project.repositories.CartRepository;
 import com.ecommerce.project.repositories.CategoryRepository;
@@ -103,21 +104,44 @@ public class ProductServiceImpl implements ProductService {
      * @throws APIException If no products are found matching the criteria
      */
     @Override
-    public ProductResponse getAllProducts(Integer pageNumber, Integer pageSize, String sortBy, String sortOrder, String keyword, String category) {
+    public ProductResponse getAllProducts(Integer pageNumber, Integer pageSize, String sortBy, String sortOrder, ProductFilter filter) {
         Sort sortByAndOrder = sortOrder.equalsIgnoreCase("asc")
                 ? Sort.by(sortBy).ascending()
                 : Sort.by(sortBy).descending();
 
         Pageable pageDetails = PageRequest.of(pageNumber, pageSize, sortByAndOrder);
         Specification<Product> spec = Specification.where(null);
+        String keyword = filter.keyword();
         if (keyword != null && !keyword.isEmpty()) {
             spec = spec.and((root, query, criteriaBuilder) ->
                     criteriaBuilder.like(criteriaBuilder.lower(root.get("productName")), "%" + keyword.toLowerCase() + "%"));
         }
 
+        String category = filter.category();
         if (category != null && !category.isEmpty()) {
             spec = spec.and((root, query, criteriaBuilder) ->
                     criteriaBuilder.like(root.get("category").get("categoryName"), category));
+        }
+
+        String brand = filter.brand();
+        if (brand != null && !brand.isEmpty()) {
+            spec = spec.and((root, query, criteriaBuilder) ->
+                    criteriaBuilder.equal(root.get("brand"), brand));
+        }
+
+        if (filter.maxPrice() != null) {
+            spec = spec.and((root, query, criteriaBuilder) ->
+                    criteriaBuilder.lessThanOrEqualTo(root.get("specialPrice"), filter.maxPrice()));
+        }
+
+        if (Boolean.TRUE.equals(filter.freeShipping())) {
+            spec = spec.and((root, query, criteriaBuilder) ->
+                    criteriaBuilder.isTrue(root.get("freeShipping")));
+        }
+
+        if (Boolean.TRUE.equals(filter.featured())) {
+            spec = spec.and((root, query, criteriaBuilder) ->
+                    criteriaBuilder.isTrue(root.get("featured")));
         }
 
         Page<Product> pageProducts = productRepository.findAll(spec, pageDetails);
@@ -125,11 +149,7 @@ public class ProductServiceImpl implements ProductService {
         List<Product> products = pageProducts.getContent();
 
         List<ProductDTO> productDTOS = products.stream()
-                .map(product -> {
-                    ProductDTO productDTO = modelMapper.map(product, ProductDTO.class);
-                    productDTO.setImage(product.getImage());
-                    return productDTO;
-                })
+                .map(this::toProductDTO)
                 .toList();
 
         ProductResponse productResponse = new ProductResponse();
@@ -142,7 +162,28 @@ public class ProductServiceImpl implements ProductService {
         return productResponse;
     }
 
+    @Override
+    public ProductDTO getProductById(Long productId) {
+        Product product = productRepository.findById(productId)
+                .orElseThrow(() -> new ResourceNotFoundException("Product", "productId", productId));
+        return toProductDTO(product);
+    }
+
+    @Override
+    public List<String> getBrands() {
+        return productRepository.findDistinctBrands();
+    }
+
+    private ProductDTO toProductDTO(Product product) {
+        ProductDTO productDTO = modelMapper.map(product, ProductDTO.class);
+        productDTO.setImage(constructImageUrl(product.getImage()));
+        return productDTO;
+    }
+
     private String constructImageUrl(String imageName) {
+        if (imageName == null || imageName.startsWith("http")) {
+            return imageName;
+        }
         return imageBaseUrl.endsWith("/") ? imageBaseUrl + imageName : imageBaseUrl + "/" + imageName;
     }
     /**

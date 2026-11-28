@@ -1,5 +1,6 @@
 package com.ecommerce.project.service;
 
+import com.ecommerce.project.config.AppConstants;
 import com.ecommerce.project.exceptions.APIException;
 import com.ecommerce.project.exceptions.ResourceNotFoundException;
 import com.ecommerce.project.model.*;
@@ -63,14 +64,21 @@ public class OrderServiceImpl implements OrderService {
         if (cart == null) {
             throw new ResourceNotFoundException("Cart", "email", emailId);
         }
+        if (cart.getCartItems().isEmpty()) {
+            throw new APIException("Cart is empty");
+        }
 
         Address address = addressRepository.findById(addressId)
                 .orElseThrow(() -> new ResourceNotFoundException("Address", "addressId", addressId));
 
+        // Total = items + flat shipping + VAT, so the stored order matches what the shopper saw at checkout
+        double subtotal = cart.getTotalPrice();
+        double total = subtotal + AppConstants.SHIPPING_FEE + subtotal * AppConstants.TAX_RATE;
+
         Order order = new Order();
         order.setEmail(emailId);
         order.setOrderDate(LocalDate.now());
-        order.setTotalAmount(cart.getTotalPrice());
+        order.setTotalAmount(total);
         order.setOrderStatus("Order Accepted !");
         order.setAddress(address);
 
@@ -82,9 +90,6 @@ public class OrderServiceImpl implements OrderService {
         Order savedOrder = orderRepository.save(order);
 
         List<CartItem> cartItems = cart.getCartItems();
-        if (cartItems.isEmpty()) {
-            throw new APIException("Cart is empty");
-        }
 
         List<OrderItem> orderItems = new ArrayList<>();
         for (CartItem cartItem : cartItems) {
@@ -141,11 +146,7 @@ public class OrderServiceImpl implements OrderService {
     }
     @Override
     public List<OrderDTO> getOrdersByUser(String emailId) {
-        List<Order> orders = orderRepository.findByEmail(emailId);
-
-        if (orders.isEmpty()) {
-            throw new ResourceNotFoundException("Order", "email", emailId);
-        }
+        List<Order> orders = orderRepository.findByEmailOrderByOrderIdDesc(emailId);
 
         List<OrderDTO> orderDTOs = new ArrayList<>();
 

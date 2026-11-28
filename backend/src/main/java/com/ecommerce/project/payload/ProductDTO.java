@@ -4,6 +4,9 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
@@ -16,4 +19,8 @@ public class ProductDTO {
     private double price;
     private double discount;
     private double specialPrice;
+    private String brand;
+    private boolean featured;
+    private boolean freeShipping;
+    private List<String> colors = new ArrayList<>();
 }

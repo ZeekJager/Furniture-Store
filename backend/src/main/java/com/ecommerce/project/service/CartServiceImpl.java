@@ -6,6 +6,7 @@ import com.ecommerce.project.model.Cart;
 import com.ecommerce.project.model.CartItem;
 import com.ecommerce.project.model.Product;
 import com.ecommerce.project.payload.CartDTO;
+import com.ecommerce.project.payload.CartItemRequest;
 import com.ecommerce.project.payload.ProductDTO;
 import com.ecommerce.project.repositories.CartItemRepository;
 import com.ecommerce.project.repositories.CartRepository;
@@ -17,6 +18,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Map;
+import java.util.LinkedHashMap;
+import java.util.ArrayList;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
@@ -230,6 +234,66 @@ public class CartServiceImpl implements CartService{
         return cartDTO;
     }
 
+
+    /**
+     * Replaces the logged-in user's cart with the given items. The browser owns the cart
+     * while shopping; this syncs it to the server in one request right before checkout.
+     * Items for the same product (e.g. different colours) are merged.
+     */
+    @Transactional
+    @Override
+    public CartDTO syncCart(List<CartItemRequest> items) {
+        Long cartId = createCart().getCartId();
+        cartItemRepository.deleteAllByCartId(cartId);
+        Cart cart = cartRepository.findById(cartId)
+                .orElseThrow(() -> new ResourceNotFoundException("Cart", "cartId", cartId));
+
+        if (items == null || items.isEmpty()) {
+            throw new APIException("Your cart is empty");
+        }
+        Map<Long, Integer> quantities = new LinkedHashMap<>();
+        for (CartItemRequest item : items) {
+            if (item.productId() == null || item.quantity() == null || item.quantity() < 1) {
+                throw new APIException("Each cart item needs a productId and a quantity of at least 1");
+            }
+            quantities.merge(item.productId(), item.quantity(), Integer::sum);
+        }
+
+        double totalPrice = 0.0;
+        List<ProductDTO> products = new ArrayList<>();
+        for (Map.Entry<Long, Integer> entry : quantities.entrySet()) {
+            Long productId = entry.getKey();
+            int quantity = entry.getValue();
+            Product product = productRepository.findById(productId)
+                    .orElseThrow(() -> new ResourceNotFoundException("Product", "productId", productId));
+            if (product.getQuantity() < quantity) {
+                throw new APIException("Only " + product.getQuantity() + " of " + product.getProductName()
+                        + " left in stock.");
+            }
+
+            CartItem cartItem = new CartItem();
+            cartItem.setCart(cart);
+            cartItem.setProduct(product);
+            cartItem.setQuantity(quantity);
+            cartItem.setDiscount(product.getDiscount());
+            cartItem.setProductPrice(product.getSpecialPrice());
+            cartItemRepository.save(cartItem);
+            totalPrice += product.getSpecialPrice() * quantity;
+
+            ProductDTO productDTO = modelMapper.map(product, ProductDTO.class);
+            productDTO.setQuantity(quantity);
+            products.add(productDTO);
+        }
+
+        cart.setTotalPrice(totalPrice);
+        cartRepository.save(cart);
+
+        CartDTO cartDTO = new CartDTO();
+        cartDTO.setCartId(cartId);
+        cartDTO.setTotalPrice(totalPrice);
+        cartDTO.setProducts(products);
+        return cartDTO;
+    }
 
     private Cart createCart() {
         Cart userCart  = cartRepository.findCartByEmail(authUtil.loggedInEmail());

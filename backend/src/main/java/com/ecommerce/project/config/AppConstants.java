@@ -6,4 +6,6 @@ public class AppConstants {
     public static final String SORT_CATEGORIES_BY = "categoryId";
     public static final String SORT_PRODUCTS_BY = "productId";
     public static final String SORT_DIR = "asc";
+    public static final double SHIPPING_FEE = 500.0;
+    public static final double TAX_RATE = 0.15;
 }

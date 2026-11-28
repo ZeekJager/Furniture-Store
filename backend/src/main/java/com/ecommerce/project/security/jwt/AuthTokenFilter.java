@@ -56,9 +56,11 @@ public class AuthTokenFilter extends OncePerRequestFilter {
     }
 
     private String parseJwt(HttpServletRequest request) {
-//        String jwt = jwtUtils.getJwtFromCookies(request);
-//        logger.debug("AuthTokenFilter.java: {}", jwt);
-//        return jwt;
+        // Browsers send the HttpOnly cookie; API clients (Swagger, Postman) can still use a Bearer header
+        String jwt = jwtUtils.getJwtFromCookies(request);
+        if (jwt != null && !jwt.isEmpty()) {
+            return jwt;
+        }
         String headerAuth = request.getHeader("Authorization");
         if (headerAuth != null && headerAuth.startsWith("Bearer ")) {
             return headerAuth.substring(7); // Extracts the token

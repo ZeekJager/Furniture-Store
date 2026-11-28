@@ -2,6 +2,7 @@ package com.ecommerce.project.controller;
 
 import com.ecommerce.project.model.Cart;
 import com.ecommerce.project.payload.CartDTO;
+import com.ecommerce.project.payload.CartItemRequest;
 import com.ecommerce.project.repositories.CartRepository;
 import com.ecommerce.project.service.CartService;
 import com.ecommerce.project.util.AuthUtil;
@@ -31,6 +32,12 @@ public class CartController {
 
     public CartController(CartRepository cartRepository) {
         this.cartRepository = cartRepository;
+    }
+
+    @Operation(summary = "Sync cart", description = "Replaces the logged-in user's cart with the given items.")
+    @PutMapping("/carts/sync")
+    public ResponseEntity<CartDTO> syncCart(@RequestBody List<CartItemRequest> items) {
+        return new ResponseEntity<>(cartService.syncCart(items), HttpStatus.OK);
     }
 
     @Operation(summary = "Add product to cart", description = "Adds a product with specified quantity to the user's cart.")

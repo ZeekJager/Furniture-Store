@@ -35,6 +35,14 @@ public class Product {
     private double price;
     private double discount;
     private double specialPrice;
+    private String brand;
+    private boolean featured;
+    private boolean freeShipping;
+
+    @ElementCollection(fetch = FetchType.EAGER)
+    @CollectionTable(name = "product_colors", joinColumns = @JoinColumn(name = "product_id"))
+    @Column(name = "color")
+    private List<String> colors = new ArrayList<>();
 
     @ManyToOne
     @JoinColumn(name = "category_id")

@@ -42,7 +42,7 @@ public class Address {
     private String country;
 
     @NotBlank
-    @Size(min = 5, message = "Pincode must be atleast 5 characters")
+    @Size(min = 4, message = "Postal code must be at least 4 characters")
     private String pincode;
 
     @ManyToOne

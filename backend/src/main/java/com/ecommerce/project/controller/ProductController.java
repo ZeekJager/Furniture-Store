@@ -2,6 +2,7 @@ package com.ecommerce.project.controller;
 
 import com.ecommerce.project.config.AppConstants;
 import com.ecommerce.project.payload.ProductDTO;
+import com.ecommerce.project.payload.ProductFilter;
 import com.ecommerce.project.payload.ProductResponse;
 import com.ecommerce.project.service.ProductService;
 import jakarta.validation.Valid;
@@ -17,6 +18,7 @@ import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import java.io.IOException;
+import java.util.List;
 @Tag(name = "Product Controller", description = "APIs for managing products in the eCommerce system")
 @RestController
 @RequestMapping("/api")
@@ -48,13 +50,35 @@ public class ProductController {
     public ResponseEntity<ProductResponse> getAllProducts(
             @RequestParam(name = "keyword", required = false) String keyword,
             @RequestParam(name = "category", required = false) String category,
+            @RequestParam(name = "brand", required = false) String brand,
+            @RequestParam(name = "maxPrice", required = false) Double maxPrice,
+            @RequestParam(name = "freeShipping", required = false) Boolean freeShipping,
+            @RequestParam(name = "featured", required = false) Boolean featured,
             @RequestParam(name = "pageNumber", defaultValue = AppConstants.PAGE_NUMBER, required = false) Integer pageNumber,
             @RequestParam(name = "pageSize", defaultValue = AppConstants.PAGE_SIZE, required = false) Integer pageSize,
             @RequestParam(name = "sortBy", defaultValue = AppConstants.SORT_PRODUCTS_BY, required = false) String sortBy,
             @RequestParam(name = "sortOrder", defaultValue = AppConstants.SORT_DIR, required = false) String sortOrder
     ){
-        ProductResponse productResponse = productService.getAllProducts(pageNumber, pageSize, sortBy, sortOrder, keyword, category);
+        ProductFilter filter = new ProductFilter(keyword, category, brand, maxPrice, freeShipping, featured);
+        ProductResponse productResponse = productService.getAllProducts(pageNumber, pageSize, sortBy, sortOrder, filter);
         return new ResponseEntity<>(productResponse,HttpStatus.OK);
+    }
+
+    @Operation(summary = "Get a product", description = "Retrieves a single product by its ID.")
+    @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "Product retrieved successfully",
+                    content = @Content(schema = @Schema(implementation = ProductDTO.class))),
+            @ApiResponse(responseCode = "404", description = "Product not found")
+    })
+    @GetMapping("/public/products/{productId}")
+    public ResponseEntity<ProductDTO> getProductById(@PathVariable Long productId) {
+        return new ResponseEntity<>(productService.getProductById(productId), HttpStatus.OK);
+    }
+
+    @Operation(summary = "List brands", description = "Retrieves the distinct brand names used by products, for filter menus.")
+    @GetMapping("/public/products/brands")
+    public ResponseEntity<List<String>> getBrands() {
+        return new ResponseEntity<>(productService.getBrands(), HttpStatus.OK);
     }
     @Operation(summary = "Get products by category", description = "Retrieves a paginated list of products under a specific category.")
     @ApiResponses({
