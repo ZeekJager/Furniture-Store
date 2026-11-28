@@ -1,0 +1,22 @@
+# Root-level ignores shared by every app in the monorepo.
+# Each app keeps its own .gitignore for stack-specific rules.
+
+# Editors and OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Node (frontend)
+node_modules/
+dist/
+*.log
+
+# Java (backend)
+target/
+
+# Local secrets
+.env
+.env.local
+*.local
