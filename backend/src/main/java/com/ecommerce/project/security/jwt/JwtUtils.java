@@ -4,6 +4,7 @@ import com.ecommerce.project.security.services.UserDetailsImpl;
 import io.jsonwebtoken.*;
 import io.jsonwebtoken.io.Decoders;
 import io.jsonwebtoken.security.Keys;
+import jakarta.annotation.PostConstruct;
 import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletRequest;
 import org.slf4j.Logger;
@@ -85,8 +86,25 @@ public class JwtUtils {
                 .getPayload().getSubject();
     }
 
+    private SecretKey signingKey;
+
+    /**
+     * Builds the signing key once at startup. With JWT_SECRET set, the key comes from it.
+     * Without it, a random key is generated: fine for local dev and tests, but every
+     * restart signs users out, so production must set JWT_SECRET.
+     */
+    @PostConstruct
+    void initSigningKey() {
+        if (jwtSecret == null || jwtSecret.isBlank()) {
+            logger.warn("JWT_SECRET is not set; using a random signing key. Sessions end on restart. Set JWT_SECRET in production.");
+            signingKey = Jwts.SIG.HS256.key().build();
+        } else {
+            signingKey = Keys.hmacShaKeyFor(Decoders.BASE64.decode(jwtSecret));
+        }
+    }
+
     private Key key() {
-        return Keys.hmacShaKeyFor(Decoders.BASE64.decode(jwtSecret));
+        return signingKey;
     }
 
     public boolean validateJwtToken(String authToken) {
