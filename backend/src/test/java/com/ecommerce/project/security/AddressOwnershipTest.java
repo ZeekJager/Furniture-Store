@@ -20,7 +20,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
  * Customers can only read, change or delete their own addresses (fix board DLX-15).
  * Uses the seeded accounts user1 and seller1.
  */
-@SpringBootTest
+@SpringBootTest(properties = "app.seed.staff-accounts=true")
 @AutoConfigureMockMvc
 class AddressOwnershipTest {
 
