@@ -5,7 +5,12 @@ import hero2 from "../assets/hero2.webp";
 import hero3 from "../assets/hero3.webp";
 import hero4 from "../assets/hero4.webp";
 
-const carouselImages = [hero1, hero2, hero3, hero4];
+const carouselImages = [
+  { src: hero1, alt: "Linen daybed with cushions and a woven pouf in a bright, minimal room" },
+  { src: hero2, alt: "Round wooden dining table with rattan chairs under paper pendant lamps" },
+  { src: hero3, alt: "Brown sectional sofa facing a wall-mounted TV on a wood-panelled wall" },
+  { src: hero4, alt: "Bedroom with a white tufted headboard, brown bedding and a tall wardrobe" },
+];
 const Hero = () => {
   return (
     <div className=" grid grid-cols-1 lg:grid-cols-2 gap-24 items-center">
@@ -31,11 +36,12 @@ const Hero = () => {
         </div>
       </div>
       <div className="hidden  h-[28rem] lg:carousel carousel-center   p-4 space-x-4 bg-neutral rounded-box">
-        {carouselImages.map((image) => {
+        {carouselImages.map(({ src, alt }) => {
           return (
-            <div key={image} className="carousel-item">
+            <div key={src} className="carousel-item">
               <img
-                src={image}
+                src={src}
+                alt={alt}
                 className="rounded-box h-full w-80  object-cover"
               />
             </div>
