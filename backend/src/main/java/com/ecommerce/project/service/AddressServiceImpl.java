@@ -59,9 +59,8 @@ public class AddressServiceImpl implements AddressService{
      * @throws ResourceNotFoundException If the address with the given ID does not exist
      */
     @Override
-    public AddressDTO getAddressesById(Long addressId) {
-        Address address = addressRepository.findById(addressId)
-                .orElseThrow(() -> new ResourceNotFoundException("Address", "addressId", addressId));
+    public AddressDTO getAddressesById(Long addressId, User user) {
+        Address address = findOwnedAddress(addressId, user);
         return modelMapper.map(address, AddressDTO.class);
     }
 
@@ -88,9 +87,8 @@ public class AddressServiceImpl implements AddressService{
      * @throws ResourceNotFoundException If the address with the given ID does not exist
      */
     @Override
-    public AddressDTO updateAddress(Long addressId, AddressDTO addressDTO) {
-        Address addressFromDatabase = addressRepository.findById(addressId)
-                .orElseThrow(() -> new ResourceNotFoundException("Address", "addressId", addressId));
+    public AddressDTO updateAddress(Long addressId, AddressDTO addressDTO, User currentUser) {
+        Address addressFromDatabase = findOwnedAddress(addressId, currentUser);
 
         addressFromDatabase.setCity(addressDTO.getCity());
         addressFromDatabase.setPincode(addressDTO.getPincode());
@@ -116,9 +114,8 @@ public class AddressServiceImpl implements AddressService{
      * @throws ResourceNotFoundException If the address with the given ID does not exist
      */
     @Override
-    public String deleteAddress(Long addressId) {
-        Address addressFromDatabase = addressRepository.findById(addressId)
-                .orElseThrow(() -> new ResourceNotFoundException("Address", "addressId", addressId));
+    public String deleteAddress(Long addressId, User currentUser) {
+        Address addressFromDatabase = findOwnedAddress(addressId, currentUser);
 
         User user = addressFromDatabase.getUser();
         user.getAddresses().removeIf(address -> address.getAddressId().equals(addressId));
@@ -127,5 +124,16 @@ public class AddressServiceImpl implements AddressService{
         addressRepository.delete(addressFromDatabase);
 
         return "Address deleted successfully with addressId: " + addressId;
+    }
+
+    /**
+     * Load an address only if it belongs to the given user. Someone else's address gets the same
+     * 404 as a missing one, so the API never confirms that another customer's address exists.
+     */
+    private Address findOwnedAddress(Long addressId, User user) {
+        return addressRepository.findById(addressId)
+                .filter(address -> address.getUser() != null
+                        && address.getUser().getUserId().equals(user.getUserId()))
+                .orElseThrow(() -> new ResourceNotFoundException("Address", "addressId", addressId));
     }
 }
