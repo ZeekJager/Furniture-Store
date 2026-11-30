@@ -106,10 +106,8 @@ const App = () => {
   return (
     <QueryClientProvider client={queryClient}>
       <RouterProvider router={router} />
-      <ReactQueryDevtools
-        initialIsOpen={false}
-        panelProps={{ style: { display: "none" } }}
-      />
+      {/* Only rendered in development builds */}
+      <ReactQueryDevtools initialIsOpen={false} />
     </QueryClientProvider>
   );
 };
