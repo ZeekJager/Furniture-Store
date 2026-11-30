@@ -1,5 +1,8 @@
 # Deluxe Store
 
+[![Backend CI](https://github.com/ZeekJager/Furniture-Store/actions/workflows/backend.yml/badge.svg)](https://github.com/ZeekJager/Furniture-Store/actions/workflows/backend.yml)
+[![Frontend CI](https://github.com/ZeekJager/Furniture-Store/actions/workflows/frontend.yml/badge.svg)](https://github.com/ZeekJager/Furniture-Store/actions/workflows/frontend.yml)
+
 A full-stack furniture store: a React storefront backed by a Spring Boot API, in one repository.
 
 ## Repository layout
@@ -38,6 +41,17 @@ npm run dev
 ```
 
 Open http://localhost:4321. The demo account is `user1` / `password1`.
+
+## Tests and CI
+
+| | Command | What it covers |
+| --- | --- | --- |
+| Backend | `cd backend && ./mvnw test` | Admin-only endpoints, address ownership, CSRF, cart sync and checkout (JUnit, MockMvc) |
+| Frontend | `cd frontend && npm test` | Cart reducer, API adapters, URL-to-API params, form inputs (Vitest, Testing Library) |
+| Frontend | `cd frontend && npm run lint` | ESLint, must report 0 problems |
+
+GitHub Actions runs each app's workflow only when that app's folder changes: `backend.yml` runs
+`./mvnw verify`, and `frontend.yml` runs lint, tests and the production build.
 
 ## History
 
