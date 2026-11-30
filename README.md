@@ -42,6 +42,12 @@ npm run dev
 
 Open http://localhost:4321. The demo account is `user1` / `password1`.
 
+## Deploy
+
+The API runs on Render (Docker, from `render.yaml`), the database on Neon, and the storefront on
+Vercel, which forwards `/api` to Render so cookies stay first-party. Step by step:
+[docs/deploy.md](docs/deploy.md).
+
 ## Tests and CI
 
 | | Command | What it covers |
