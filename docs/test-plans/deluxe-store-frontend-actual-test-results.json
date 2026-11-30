@@ -1,0 +1,179 @@
+{
+  "generatedAt": "2026-05-20T07:50:31.957Z",
+  "baseUrl": "http://127.0.0.1:5173",
+  "apiBase": "https://strapi-store-server.onrender.com/api",
+  "results": [
+    {
+      "testCase": "TC-004",
+      "description": "Open landing page",
+      "expected": "Landing page loads and featured products appear",
+      "actual": "title=Deluxe Store; featured=true; productLinks=8; sample=Convertible Sleeper Sofa\nETB 199,990.00 | Kids Bunk Bed\nETB 119,990.00",
+      "result": "Passed",
+      "notes": ""
+    },
+    {
+      "testCase": "TC-005",
+      "description": "Open products page",
+      "expected": "Products page shows product cards and filters",
+      "actual": "path=/products; productLinks=10; hasSearch=true; textStart=Sign in / Guest\nCreate Account\nHome\nAbout\nContact Us\nProducts\nCart\n0\nSearch Product\nSelect Category\nall\nBeds\nSofas\nChair",
+      "result": "Passed",
+      "notes": ""
+    },
+    {
+      "testCase": "TC-007",
+      "description": "Category filter controls exist",
+      "expected": "Category filter is available",
+      "actual": "{\"name\":\"category\",\"options\":[\"all\",\"Beds\",\"Sofas\",\"Chairs\",\"Tables\",\"Kids\"],\"value\":\"all\"}",
+      "result": "Passed",
+      "notes": ""
+    },
+    {
+      "testCase": "TC-008",
+      "description": "Company filter controls exist",
+      "expected": "Company filter is available",
+      "actual": "{\"name\":\"company\",\"options\":[\"all\",\"Artifex\",\"Luxora\",\"Comfora\",\"Modenza\",\"Homestead\"],\"value\":\"all\"}",
+      "result": "Passed",
+      "notes": ""
+    },
+    {
+      "testCase": "TC-009",
+      "description": "Sort controls exist",
+      "expected": "Sort order control is available",
+      "actual": "{\"name\":\"order\",\"options\":[\"a-z\",\"z-a\",\"high\",\"low\"],\"value\":\"a-z\"}",
+      "result": "Passed",
+      "notes": ""
+    },
+    {
+      "testCase": "TC-010",
+      "description": "Price and shipping filters exist",
+      "expected": "Price range and shipping checkbox are available",
+      "actual": "{\"price\":{\"checked\":false,\"name\":\"price\",\"type\":\"range\",\"value\":\"100000\"},\"shipping\":{\"checked\":false,\"name\":\"shipping\",\"type\":\"checkbox\",\"value\":\"on\"}}",
+      "result": "Passed",
+      "notes": ""
+    },
+    {
+      "testCase": "TC-006",
+      "description": "Search product by query parameter",
+      "expected": "Search route returns product cards for sofa",
+      "actual": "path=/products?search=sofa; productLinks=3; sample=Convertible Sleeper Sofa\nETB 199,990.00 | Modern Comfort Sofa\nETB 124,990.00 | Reclining Sectional Sofa\nETB 129,990.00",
+      "result": "Passed",
+      "notes": ""
+    },
+    {
+      "testCase": "TC-011",
+      "description": "View product detail",
+      "expected": "Detail page shows product name, price, amount selector, add button",
+      "actual": "path=/products/17; hasAdd=true; hasProduct=true; textStart=Sign in / Guest\nCreate Account\nHome\nAbout\nContact Us\nProducts\nCart\n0\nHome\nProducts\nConvertible Sleeper Sofa\nComfora\n\nETB 199,990.00\n\nCloud bread VHS hell of banjo bicycle rights jianbing umami mumblec",
+      "result": "Passed",
+      "notes": ""
+    },
+    {
+      "testCase": "TC-012",
+      "description": "Add product to cart",
+      "expected": "Cart badge/item count increases after Add To Cart",
+      "actual": "addButtonCount=1; cartCountMatch=true; textStart=Sign in / Guest\nCreate Account\nHome\nAbout\nContact Us\nProducts\nCart\n1\nHome\nProducts\nConvertible Sleeper Sofa\nComfora\n\nETB 199,990.00\n\nCloud bread VHS h",
+      "result": "Passed",
+      "notes": ""
+    },
+    {
+      "testCase": "TC-015",
+      "description": "Cart page with item",
+      "expected": "Cart shows product and totals",
+      "actual": "path=/cart; hasProduct=true; hasOrderTotal=true; textStart=Sign in / Guest\nCreate Account\nHome\nAbout\nContact Us\nProducts\nCart\n1\nShopping Cart\nConvertible Sleeper Sofa\nComfora\n\nColor :\n\nAmount\n1\n2\n3\n4\n5\n6\nremove\n\nETB 199,990.00\n\nSubtotal\nETB 199,990.00\n\nShipping\nETB 5,000.00\n\nTax",
+      "result": "Passed",
+      "notes": ""
+    },
+    {
+      "testCase": "TC-016",
+      "description": "Remove cart item",
+      "expected": "Cart becomes empty after remove",
+      "actual": "removeButtonCount=1; empty=true; textStart=Sign in / Guest\nCreate Account\nHome\nAbout\nContact Us\nProducts\nCart\n0\nYour Cart Is Empty\nOpen React Query Devtools\nItem removed from cart",
+      "result": "Passed",
+      "notes": ""
+    },
+    {
+      "testCase": "TC-018",
+      "description": "Checkout without login",
+      "expected": "Unauthenticated user redirects to login",
+      "actual": "path=/login; textStart=Login\nEmail\nPassword\nlogin\nguest user\n\nNot a member yet? Register\n\nOpen React Query Devtools\nYou must be logged in to checkout",
+      "result": "Passed",
+      "notes": ""
+    },
+    {
+      "testCase": "TC-021",
+      "description": "Orders without login",
+      "expected": "Unauthenticated user redirects to login",
+      "actual": "path=/login; textStart=Login\nEmail\nPassword\nlogin\nguest user\n\nNot a member yet? Register\n\nOpen React Query Devtools\nYou must logged in to view orders",
+      "result": "Passed",
+      "notes": ""
+    },
+    {
+      "testCase": "TC-023/TC-028",
+      "description": "Guest login",
+      "expected": "Guest login succeeds and redirects home",
+      "actual": "guestButtonCount=1; path=/; hasError=false; textStart=Hello, demo user\n\nLogout\nHome\nAbout\nContact Us\nProducts\nCart\nCheckout\nOrders\n0\nFurnishing Homes with Elegance\n\nTransform your living spaces into timeless havens",
+      "result": "Passed",
+      "notes": ""
+    },
+    {
+      "testCase": "TC-025",
+      "description": "Register page renders",
+      "expected": "Register form fields are visible",
+      "actual": "path=/register; inputs=[{\"checked\":false,\"name\":\"username\",\"type\":\"text\",\"value\":\"\"},{\"checked\":false,\"name\":\"email\",\"type\":\"email\",\"value\":\"\"},{\"checked\":false,\"name\":\"password\",\"type\":\"password\",\"value\":\"\"}]",
+      "result": "Passed",
+      "notes": "Did not submit a new hosted Strapi account to avoid creating unnecessary external data."
+    },
+    {
+      "testCase": "TC-024",
+      "description": "Invalid login",
+      "expected": "Wrong credentials keep user on login and show error",
+      "actual": "path=/login; hasError=false; textStart=Login\nEmail\nPassword\nlogin\nguest user\n\nNot a member yet? Register\n\nOpen React Query Devtools",
+      "result": "Failed",
+      "notes": ""
+    },
+    {
+      "testCase": "TC-LOGIN-GUEST-2",
+      "description": "Guest login for authenticated checks",
+      "expected": "Guest login succeeds",
+      "actual": "path=/; start=Hello, demo user\n\nLogout\nHome\nAbout\nContact Us\nProducts\nCart\nCheckout\nOrders\n0\nFurnishing Homes with",
+      "result": "Passed",
+      "notes": ""
+    },
+    {
+      "testCase": "TC-019",
+      "description": "Checkout empty cart while logged in",
+      "expected": "Logged-in user sees empty cart message instead of login redirect",
+      "actual": "path=/checkout; hasEmpty=false; textStart=Hello, demo user\n\nLogout\nHome\nAbout\nContact Us\nProducts\nCart\nCheckout\nOrders\n0\nYour Cart Is Empty\nOpen React Query Devtools",
+      "result": "Passed",
+      "notes": ""
+    },
+    {
+      "testCase": "TC-022",
+      "description": "View orders while logged in",
+      "expected": "Logged-in user can access orders page and see orders/empty-order state",
+      "actual": "path=/orders; hasOrders=true; hasEmpty=false; hasError=false; textStart=Hello, demo user\n\nLogout\nHome\nAbout\nContact Us\nProducts\nCart\nCheckout\nOrders\n0\nYour Orders\nTotal Orders : 1068\nName\tAddress\tProducts\tCost\t\nDate\n\nChuck Norris (not the actor)\tJokester Junction, Prankwood\t9\t$1,231.40\t\n05:5",
+      "result": "Passed",
+      "notes": ""
+    },
+    {
+      "testCase": "TC-017",
+      "description": "Cart persists after refresh",
+      "expected": "Cart item remains after page reload",
+      "actual": "path=/cart; hasProduct=true; textStart=Hello, demo user\n\nLogout\nHome\nAbout\nContact Us\nProducts\nCart\nCheckout\nOrders\n1\nShopping Cart\nConvertible Sleeper Sofa\nComfora\n\nColor :\n\nAmount\n1\n2\n3\n4\n5\n6\nremov",
+      "result": "Passed",
+      "notes": ""
+    },
+    {
+      "testCase": "TC-015B",
+      "description": "Update cart quantity",
+      "expected": "Changing quantity updates cart count/totals",
+      "actual": "selectCount=1; cartTwo=false; textStart=Hello, demo user\n\nLogout\nHome\nAbout\nContact Us\nProducts\nCart\nCheckout\nOrders\n2\nShopping Cart\nConvertible Sleeper Sofa\nComfora\n\nColor :\n\nAmount\n1\n2\n3\n4\n5\n6\n7\nremove\n\nETB 199,990.00\n",
+      "result": "Passed",
+      "notes": ""
+    }
+  ],
+  "counts": {
+    "Passed": 20,
+    "Failed": 1
+  }
+}

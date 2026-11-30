@@ -1,0 +1,435 @@
+{
+  "generatedAt": "2026-05-20T10:44:21",
+  "serverStartedAt": "2026-05-20T10:44:06",
+  "backendPort": 18080,
+  "results": [
+    {
+      "testCase": "TC-032",
+      "description": "Public products before test data",
+      "method": "GET",
+      "path": "/api/public/products",
+      "expected": 200,
+      "actualStatus": 200,
+      "actualReason": "",
+      "result": "Passed",
+      "notes": "Fresh H2 returns an empty product response.",
+      "bodyPreview": "{\"content\":[],\"pageNumber\":0,\"pageSize\":50,\"totalElements\":0,\"totalPages\":0,\"lastPage\":true}"
+    },
+    {
+      "testCase": "TC-033",
+      "description": "Public categories before test data",
+      "method": "GET",
+      "path": "/api/public/categories",
+      "expected": 200,
+      "actualStatus": 400,
+      "actualReason": "",
+      "result": "Failed",
+      "notes": "Expected a public category list; fresh H2 returned an API error because no categories exist.",
+      "bodyPreview": "{\"message\":\"No category created till now.\",\"status\":false}"
+    },
+    {
+      "testCase": "TC-048",
+      "description": "Protected all-orders endpoint without auth",
+      "method": "GET",
+      "path": "/api/orders",
+      "expected": [
+        401,
+        403
+      ],
+      "actualStatus": 401,
+      "actualReason": "",
+      "result": "Passed",
+      "notes": "",
+      "bodyPreview": "{\"path\":\"/api/orders\",\"error\":\"Unauthorized\",\"message\":\"Full authentication is required to access this resource\",\"status\":401}"
+    },
+    {
+      "testCase": "TC-027",
+      "description": "Signup valid user",
+      "method": "POST",
+      "path": "/api/auth/signup",
+      "expected": 200,
+      "actualStatus": 200,
+      "actualReason": "",
+      "result": "Passed",
+      "notes": "",
+      "bodyPreview": "{\"message\":\"User registered successfully!\"}"
+    },
+    {
+      "testCase": "TC-028",
+      "description": "Signup duplicate username/email",
+      "method": "POST",
+      "path": "/api/auth/signup",
+      "expected": 400,
+      "actualStatus": 400,
+      "actualReason": "",
+      "result": "Passed",
+      "notes": "",
+      "bodyPreview": "{\"message\":\"Error: Username is already taken!\"}"
+    },
+    {
+      "testCase": "TC-029",
+      "description": "Signup invalid email/short fields",
+      "method": "POST",
+      "path": "/api/auth/signup",
+      "expected": 400,
+      "actualStatus": 400,
+      "actualReason": "",
+      "result": "Passed",
+      "notes": "",
+      "bodyPreview": "{\"password\":\"size must be between 6 and 40\",\"email\":\"must be a well-formed email address\",\"username\":\"size must be between 3 and 20\"}"
+    },
+    {
+      "testCase": "TC-030A",
+      "description": "Signin seeded admin",
+      "method": "POST",
+      "path": "/api/auth/signin",
+      "expected": 200,
+      "actualStatus": 200,
+      "actualReason": "",
+      "result": "Passed",
+      "notes": "",
+      "bodyPreview": "{\"id\":3,\"jwtToken\":\"springBootEcom=eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbiIsImlhdCI6MTc3OTI2MzA2MCwiZXhwIjoxNzc5MjY2MDYwfQ.0xwZDjoYAH9ZGLesYzRVVvRY_oGcDTsO3gQY3SWfCfM; Path=/api; Max-Age=86400; Expires=Thu, 21 May 2026 07:44:20 GMT\",\"username\":\"admin\",\"roles\":"
+    },
+    {
+      "testCase": "TC-030",
+      "description": "Signin valid created user",
+      "method": "POST",
+      "path": "/api/auth/signin",
+      "expected": 200,
+      "actualStatus": 200,
+      "actualReason": "",
+      "result": "Passed",
+      "notes": "",
+      "bodyPreview": "{\"id\":4,\"jwtToken\":\"springBootEcom=eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJxYTE3NzkyNjMwNTkiLCJpYXQiOjE3NzkyNjMwNjAsImV4cCI6MTc3OTI2NjA2MH0.T0dUDXlg5-OXAA1j0wfLhLM8BaCBoIROQeXsUtw9n2A; Path=/api; Max-Age=86400; Expires=Thu, 21 May 2026 07:44:20 GMT\",\"username\":\"qa1779"
+    },
+    {
+      "testCase": "TC-031",
+      "description": "Signin wrong password",
+      "method": "POST",
+      "path": "/api/auth/signin",
+      "expected": [
+        401,
+        404
+      ],
+      "actualStatus": 404,
+      "actualReason": "",
+      "result": "Passed",
+      "notes": "",
+      "bodyPreview": "{\"message\":\"Bad credentials\",\"status\":false}"
+    },
+    {
+      "testCase": "TC-AUTH-ANON",
+      "description": "Current user endpoint without auth",
+      "method": "GET",
+      "path": "/api/auth/user",
+      "expected": [
+        401,
+        403
+      ],
+      "actualStatus": 401,
+      "actualReason": "",
+      "result": "Passed",
+      "notes": "Endpoint is under /api/auth/** permitAll but controller expects an authenticated principal.",
+      "bodyPreview": "{\"path\":\"/error\",\"error\":\"Unauthorized\",\"message\":\"Full authentication is required to access this resource\",\"status\":401}"
+    },
+    {
+      "testCase": "TC-036",
+      "description": "Create category anonymously",
+      "method": "POST",
+      "path": "/api/public/categories",
+      "expected": [
+        401,
+        403
+      ],
+      "actualStatus": 201,
+      "actualReason": "",
+      "result": "Failed",
+      "notes": "This write endpoint is public in security config; if it succeeds, it is a security failure.",
+      "bodyPreview": "{\"categoryId\":1,\"categoryName\":\"Dining Chairs\"}"
+    },
+    {
+      "testCase": "TC-033B",
+      "description": "Public categories after creating data",
+      "method": "GET",
+      "path": "/api/public/categories",
+      "expected": 200,
+      "actualStatus": 200,
+      "actualReason": "",
+      "result": "Passed",
+      "notes": "",
+      "bodyPreview": "{\"content\":[{\"categoryId\":1,\"categoryName\":\"Dining Chairs\"}],\"pageNumber\":0,\"pageSize\":50,\"totalElements\":1,\"totalPages\":1,\"lastPage\":true}"
+    },
+    {
+      "testCase": "TC-CAT-DUP",
+      "description": "Duplicate category name",
+      "method": "POST",
+      "path": "/api/public/categories",
+      "expected": 400,
+      "actualStatus": 400,
+      "actualReason": "",
+      "result": "Passed",
+      "notes": "",
+      "bodyPreview": "{\"message\":\"Category with the name Dining Chairs already exists !!!\",\"status\":false}"
+    },
+    {
+      "testCase": "TC-038",
+      "description": "Create admin product as normal user",
+      "method": "POST",
+      "path": "/api/admin/categories/1/product",
+      "expected": [
+        401,
+        403
+      ],
+      "actualStatus": 201,
+      "actualReason": "",
+      "result": "Failed",
+      "notes": "Expected normal user to be denied. Success means admin role enforcement is missing.",
+      "bodyPreview": "{\"productId\":1,\"productName\":\"Oak Dining Chair\",\"image\":\"default.png\",\"description\":\"Comfortable wooden chair\",\"quantity\":10,\"price\":1200.0,\"discount\":10.0,\"specialPrice\":1080.0}"
+    },
+    {
+      "testCase": "TC-037",
+      "description": "Create product as admin",
+      "method": "POST",
+      "path": "/api/admin/categories/1/product",
+      "expected": 201,
+      "actualStatus": "Not run",
+      "actualReason": "Skipped",
+      "result": "Skipped",
+      "notes": "Normal user was already able to create a product on the admin endpoint, proving the authorization risk.",
+      "bodyPreview": ""
+    },
+    {
+      "testCase": "TC-DATA-LOW",
+      "description": "Create low-stock product for boundary test",
+      "method": "POST",
+      "path": "/api/admin/categories/1/product",
+      "expected": 201,
+      "actualStatus": 201,
+      "actualReason": "",
+      "result": "Passed",
+      "notes": "",
+      "bodyPreview": "{\"productId\":2,\"productName\":\"Limited Stool\",\"image\":\"default.png\",\"description\":\"Small low stock stool\",\"quantity\":1,\"price\":500.0,\"discount\":0.0,\"specialPrice\":500.0}"
+    },
+    {
+      "testCase": "TC-032B",
+      "description": "Public products after test data",
+      "method": "GET",
+      "path": "/api/public/products",
+      "expected": 200,
+      "actualStatus": 200,
+      "actualReason": "",
+      "result": "Passed",
+      "notes": "",
+      "bodyPreview": "{\"content\":[{\"productId\":1,\"productName\":\"Oak Dining Chair\",\"image\":\"default.png\",\"description\":\"Comfortable wooden chair\",\"quantity\":10,\"price\":1200.0,\"discount\":10.0,\"specialPrice\":1080.0},{\"productId\":2,\"productName\":\"Limited Stool\",\"image\":\"default.png\",\"d"
+    },
+    {
+      "testCase": "TC-034",
+      "description": "Search products by keyword",
+      "method": "GET",
+      "path": "/api/public/products/keyword/Oak",
+      "expected": [
+        200,
+        302
+      ],
+      "actualStatus": 302,
+      "actualReason": "",
+      "result": "Passed",
+      "notes": "Controller currently returns 302 FOUND for successful keyword search.",
+      "bodyPreview": "{\"content\":[{\"productId\":1,\"productName\":\"Oak Dining Chair\",\"image\":\"default.png\",\"description\":\"Comfortable wooden chair\",\"quantity\":10,\"price\":1200.0,\"discount\":10.0,\"specialPrice\":1080.0}],\"pageNumber\":0,\"pageSize\":50,\"totalElements\":1,\"totalPages\":1,\"lastP"
+    },
+    {
+      "testCase": "TC-035",
+      "description": "Products by category",
+      "method": "GET",
+      "path": "/api/public/categories/1/products",
+      "expected": 200,
+      "actualStatus": 200,
+      "actualReason": "",
+      "result": "Passed",
+      "notes": "",
+      "bodyPreview": "{\"content\":[{\"productId\":2,\"productName\":\"Limited Stool\",\"image\":\"default.png\",\"description\":\"Small low stock stool\",\"quantity\":1,\"price\":500.0,\"discount\":0.0,\"specialPrice\":500.0},{\"productId\":1,\"productName\":\"Oak Dining Chair\",\"image\":\"default.png\",\"descript"
+    },
+    {
+      "testCase": "TC-039",
+      "description": "Add product to cart",
+      "method": "POST",
+      "path": "/api/carts/products/1/quantity/2",
+      "expected": 201,
+      "actualStatus": 201,
+      "actualReason": "",
+      "result": "Passed",
+      "notes": "",
+      "bodyPreview": "{\"cartId\":1,\"totalPrice\":2160.0,\"products\":[]}"
+    },
+    {
+      "testCase": "TC-CART-DUP",
+      "description": "Add duplicate product to cart",
+      "method": "POST",
+      "path": "/api/carts/products/1/quantity/1",
+      "expected": 400,
+      "actualStatus": 400,
+      "actualReason": "",
+      "result": "Passed",
+      "notes": "",
+      "bodyPreview": "{\"message\":\"Product Oak Dining Chair already exists in the cart\",\"status\":false}"
+    },
+    {
+      "testCase": "TC-040",
+      "description": "Add quantity greater than stock",
+      "method": "POST",
+      "path": "/api/carts/products/2/quantity/999",
+      "expected": 400,
+      "actualStatus": 400,
+      "actualReason": "",
+      "result": "Passed",
+      "notes": "",
+      "bodyPreview": "{\"message\":\"Please, make an order of the Limited Stool less than or equal to the quantity 1.\",\"status\":false}"
+    },
+    {
+      "testCase": "TC-041",
+      "description": "Get current user cart",
+      "method": "GET",
+      "path": "/api/carts/users/cart",
+      "expected": 200,
+      "actualStatus": 200,
+      "actualReason": "",
+      "result": "Passed",
+      "notes": "",
+      "bodyPreview": "{\"cartId\":1,\"totalPrice\":2160.0,\"products\":[{\"productId\":1,\"productName\":\"Oak Dining Chair\",\"image\":\"default.png\",\"description\":\"Comfortable wooden chair\",\"quantity\":2,\"price\":1200.0,\"discount\":10.0,\"specialPrice\":1080.0}]}"
+    },
+    {
+      "testCase": "TC-CART-UPD",
+      "description": "Increment cart product quantity",
+      "method": "PUT",
+      "path": "/api/cart/products/1/quantity/increment",
+      "expected": 200,
+      "actualStatus": 200,
+      "actualReason": "",
+      "result": "Passed",
+      "notes": "",
+      "bodyPreview": "{\"cartId\":1,\"totalPrice\":3240.0,\"products\":[{\"productId\":1,\"productName\":\"Oak Dining Chair\",\"image\":\"default.png\",\"description\":\"Comfortable wooden chair\",\"quantity\":3,\"price\":1200.0,\"discount\":10.0,\"specialPrice\":1080.0}]}"
+    },
+    {
+      "testCase": "TC-042",
+      "description": "Create address",
+      "method": "POST",
+      "path": "/api/addresses",
+      "expected": 201,
+      "actualStatus": 201,
+      "actualReason": "",
+      "result": "Passed",
+      "notes": "",
+      "bodyPreview": "{\"addressId\":1,\"street\":\"Bole Road\",\"buildingName\":\"Deluxe Building\",\"city\":\"Addis\",\"state\":\"AA\",\"country\":\"ET\",\"pincode\":\"10001\"}"
+    },
+    {
+      "testCase": "TC-043",
+      "description": "Get user addresses",
+      "method": "GET",
+      "path": "/api/users/addresses",
+      "expected": 200,
+      "actualStatus": 200,
+      "actualReason": "",
+      "result": "Passed",
+      "notes": "",
+      "bodyPreview": "[{\"addressId\":1,\"street\":\"Bole Road\",\"buildingName\":\"Deluxe Building\",\"city\":\"Addis\",\"state\":\"AA\",\"country\":\"ET\",\"pincode\":\"10001\"}]"
+    },
+    {
+      "testCase": "TC-ADDR-ALL",
+      "description": "Get all addresses as normal user",
+      "method": "GET",
+      "path": "/api/addresses",
+      "expected": [
+        401,
+        403
+      ],
+      "actualStatus": 200,
+      "actualReason": "",
+      "result": "Failed",
+      "notes": "Expected normal user not to see all addresses. Success means authorization is too broad.",
+      "bodyPreview": "[{\"addressId\":1,\"street\":\"Bole Road\",\"buildingName\":\"Deluxe Building\",\"city\":\"Addis\",\"state\":\"AA\",\"country\":\"ET\",\"pincode\":\"10001\"}]"
+    },
+    {
+      "testCase": "TC-045",
+      "description": "Place valid order",
+      "method": "POST",
+      "path": "/api/order/users/payments/CARD",
+      "expected": 201,
+      "actualStatus": 201,
+      "actualReason": "",
+      "result": "Passed",
+      "notes": "",
+      "bodyPreview": "{\"orderId\":1,\"email\":\"qa1779263059@example.com\",\"orderItems\":[{\"orderItemId\":1,\"product\":{\"productId\":1,\"productName\":\"Oak Dining Chair\",\"image\":\"default.png\",\"description\":\"Comfortable wooden chair\",\"quantity\":7,\"price\":1200.0,\"discount\":10.0,\"specialPrice\":1"
+    },
+    {
+      "testCase": "TC-044",
+      "description": "Place order with empty cart after previous order",
+      "method": "POST",
+      "path": "/api/order/users/payments/CARD",
+      "expected": 400,
+      "actualStatus": 400,
+      "actualReason": "",
+      "result": "Passed",
+      "notes": "",
+      "bodyPreview": "{\"message\":\"Cart is empty\",\"status\":false}"
+    },
+    {
+      "testCase": "TC-046",
+      "description": "Get user orders",
+      "method": "GET",
+      "path": "/api/orders/user",
+      "expected": 200,
+      "actualStatus": 200,
+      "actualReason": "",
+      "result": "Passed",
+      "notes": "",
+      "bodyPreview": "[{\"orderId\":1,\"email\":\"qa1779263059@example.com\",\"orderItems\":[{\"orderItemId\":1,\"product\":{\"productId\":1,\"productName\":\"Oak Dining Chair\",\"image\":\"default.png\",\"description\":\"Comfortable wooden chair\",\"quantity\":7,\"price\":1200.0,\"discount\":10.0,\"specialPrice\":"
+    },
+    {
+      "testCase": "TC-047",
+      "description": "Get all orders as normal user",
+      "method": "GET",
+      "path": "/api/orders",
+      "expected": [
+        401,
+        403
+      ],
+      "actualStatus": 200,
+      "actualReason": "",
+      "result": "Failed",
+      "notes": "Expected all-orders endpoint to be admin-only. Success means normal user can see all orders.",
+      "bodyPreview": "[{\"orderId\":1,\"email\":\"qa1779263059@example.com\",\"orderItems\":[{\"orderItemId\":1,\"product\":{\"productId\":1,\"productName\":\"Oak Dining Chair\",\"image\":\"default.png\",\"description\":\"Comfortable wooden chair\",\"quantity\":7,\"price\":1200.0,\"discount\":10.0,\"specialPrice\":"
+    },
+    {
+      "testCase": "TC-LOGOUT",
+      "description": "Sign out with bearer token",
+      "method": "POST",
+      "path": "/api/auth/signout",
+      "expected": 200,
+      "actualStatus": 200,
+      "actualReason": "",
+      "result": "Passed",
+      "notes": "Signout returns a clean cookie, but bearer tokens remain stateless until expiry.",
+      "bodyPreview": "{\"message\":\"You've been signed out!\"}"
+    },
+    {
+      "testCase": "TC-LOGOUT-ACCESS",
+      "description": "Reuse same bearer token after signout",
+      "method": "GET",
+      "path": "/api/orders/user",
+      "expected": [
+        401,
+        403
+      ],
+      "actualStatus": 200,
+      "actualReason": "",
+      "result": "Failed",
+      "notes": "If this succeeds, signout did not invalidate bearer-token access.",
+      "bodyPreview": "[{\"orderId\":1,\"email\":\"qa1779263059@example.com\",\"orderItems\":[{\"orderItemId\":1,\"product\":{\"productId\":1,\"productName\":\"Oak Dining Chair\",\"image\":\"default.png\",\"description\":\"Comfortable wooden chair\",\"quantity\":7,\"price\":1200.0,\"discount\":10.0,\"specialPrice\":"
+    }
+  ],
+  "counts": {
+    "Passed": 26,
+    "Failed": 6,
+    "Skipped": 1
+  }
+}
