@@ -21,8 +21,12 @@ Start the API first, then the storefront, in two terminals.
 
 ```bash
 cd backend
-./mvnw spring-boot:run
+./mvnw spring-boot:run -Dspring-boot.run.profiles=dev
 ```
+
+The `dev` profile turns on the H2 console (`/h2-console`), DEBUG logging, and the staff demo
+accounts `seller1` and `admin`. Without it the API runs with production defaults: INFO logging,
+no H2 console, and only the demo shopper account.
 
 **Frontend** (port 4321; the dev server proxies `/api` to the backend):
 
