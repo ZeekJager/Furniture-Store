@@ -25,5 +25,10 @@ export default defineConfig(({ mode }) => {
         '/images': backendUrl,
       },
     },
+    // Vitest: unit tests run in a simulated browser (jsdom)
+    test: {
+      environment: 'jsdom',
+      setupFiles: './src/test/setup.js',
+    },
   }
 })
