@@ -68,7 +68,9 @@ public class OrderServiceImpl implements OrderService {
             throw new APIException("Cart is empty");
         }
 
+        // The delivery address must belong to the shopper placing the order
         Address address = addressRepository.findById(addressId)
+                .filter(a -> a.getUser() != null && a.getUser().getEmail().equalsIgnoreCase(emailId))
                 .orElseThrow(() -> new ResourceNotFoundException("Address", "addressId", addressId));
 
         // Total = items + flat shipping + VAT, so the stored order matches what the shopper saw at checkout

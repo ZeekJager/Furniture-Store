@@ -38,7 +38,7 @@ public class AddressController {
         return new ResponseEntity<>(savedAddressDTO, HttpStatus.CREATED);
     }
 
-    @Operation(summary = "Retrieve all addresses", description = "Fetches all addresses in the system")
+    @Operation(summary = "Retrieve all addresses (admin)", description = "Fetches every address in the system. Admin only; customers use GET /api/users/addresses")
     @ApiResponses(@ApiResponse(responseCode = "200", description = "Successfully retrieved addresses"))
     @GetMapping("/addresses")
     public ResponseEntity<List<AddressDTO>> getAddresses(){
@@ -52,7 +52,7 @@ public class AddressController {
     })
     @GetMapping("/addresses/{addressId}")
     public ResponseEntity<AddressDTO> getAddressById(@PathVariable Long addressId){
-        AddressDTO addressDTO = addressService.getAddressesById(addressId);
+        AddressDTO addressDTO = addressService.getAddressesById(addressId, authUtil.loggedInUser());
         return new ResponseEntity<>(addressDTO, HttpStatus.OK);
     }
 
@@ -72,7 +72,7 @@ public class AddressController {
     @PutMapping("/addresses/{addressId}")
     public ResponseEntity<AddressDTO> updateAddress(@PathVariable Long addressId
             , @RequestBody AddressDTO addressDTO){
-        AddressDTO updatedAddress = addressService.updateAddress(addressId, addressDTO);
+        AddressDTO updatedAddress = addressService.updateAddress(addressId, addressDTO, authUtil.loggedInUser());
         return new ResponseEntity<>(updatedAddress, HttpStatus.OK);
     }
     @Operation(summary = "Delete an address", description = "Deletes an address by ID")
@@ -81,8 +81,8 @@ public class AddressController {
             @ApiResponse(responseCode = "404", description = "Address not found")
     })
     @DeleteMapping("/addresses/{addressId}")
-    public ResponseEntity<String> updateAddress(@PathVariable Long addressId){
-        String status = addressService.deleteAddress(addressId);
+    public ResponseEntity<String> deleteAddress(@PathVariable Long addressId){
+        String status = addressService.deleteAddress(addressId, authUtil.loggedInUser());
         return new ResponseEntity<>(status, HttpStatus.OK);
     }
 }
