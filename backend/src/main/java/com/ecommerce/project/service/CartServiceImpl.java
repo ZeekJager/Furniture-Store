@@ -98,7 +98,6 @@ public class CartServiceImpl implements CartService{
         });
 
         cartDTO.setProducts(productStream.toList());
-        System.out.println("cart Dto: " + cartDTO.toString());
         return cartDTO;
     }
     /**
