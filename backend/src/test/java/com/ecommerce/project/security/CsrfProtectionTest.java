@@ -8,6 +8,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
+import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
 
@@ -18,9 +19,14 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 /**
  * State-changing requests need the CSRF token from GET /api/auth/csrf (fix board DLX-17).
+ *
+ * Other test classes use spring-security-test's csrf() post-processor, which swaps the CsrfFilter's
+ * token repository inside the shared application context. This class tests the real repository,
+ * so it starts from a fresh context.
  */
 @SpringBootTest
 @AutoConfigureMockMvc
+@DirtiesContext(classMode = DirtiesContext.ClassMode.BEFORE_CLASS)
 class CsrfProtectionTest {
 
     private static final String ADDRESS_JSON = """
