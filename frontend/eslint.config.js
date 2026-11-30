@@ -29,9 +29,12 @@ export default [
       ...react.configs['jsx-runtime'].rules,
       ...reactHooks.configs.recommended.rules,
       'react/jsx-no-target-blank': 'off',
+      // Components are internal to this app, so PropTypes would only add boilerplate
+      'react/prop-types': 'off',
       'react-refresh/only-export-components': [
         'warn',
-        { allowConstantExport: true },
+        // React Router route modules export a loader or action next to the component
+        { allowConstantExport: true, allowExportNames: ['loader', 'action'] },
       ],
     },
   },

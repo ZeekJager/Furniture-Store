@@ -22,8 +22,5 @@ jobs:
           cache: npm
           cache-dependency-path: frontend/package-lock.json
       - run: npm ci
-      # Lint still reports known errors (fix board DLX-21). Remove
-      # continue-on-error once `npm run lint` is clean.
       - run: npm run lint
-        continue-on-error: true
       - run: npm run build
