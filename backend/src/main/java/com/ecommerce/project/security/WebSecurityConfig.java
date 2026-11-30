@@ -28,6 +28,9 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+import org.springframework.security.web.authentication.session.NullAuthenticatedSessionStrategy;
+import org.springframework.security.web.csrf.CookieCsrfTokenRepository;
+import org.springframework.security.web.csrf.CsrfTokenRequestAttributeHandler;
 
 import com.ecommerce.project.security.jwt.AuthEntryPointJwt;
 import com.ecommerce.project.security.jwt.AuthTokenFilter;
@@ -47,6 +50,12 @@ public class WebSecurityConfig {
 
     @Value("${spring.h2.console.enabled:false}")
     private boolean h2ConsoleEnabled;
+
+    @Value("${spring.ecom.app.jwtCookieSecure:false}")
+    private boolean cookieSecure;
+
+    @Value("${spring.ecom.app.jwtCookieSameSite:Lax}")
+    private String cookieSameSite;
 
     @Value("${app.seed.staff-accounts:false}")
     private boolean seedStaffAccounts;
@@ -82,12 +91,30 @@ public class WebSecurityConfig {
 
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
-        http.csrf(csrf -> csrf.disable())
+        // Double-submit CSRF protection. The API sets an XSRF-TOKEN cookie and the client echoes the
+        // same value in the X-XSRF-TOKEN header on every state-changing request. A cross-site
+        // frontend can't read the API's cookie, so it gets the value from GET /api/auth/csrf.
+        CookieCsrfTokenRepository csrfRepository = CookieCsrfTokenRepository.withHttpOnlyFalse();
+        csrfRepository.setCookieCustomizer(cookie -> cookie.secure(cookieSecure).sameSite(cookieSameSite));
+
+        http.csrf(csrf -> csrf
+                        .csrfTokenRepository(csrfRepository)
+                        // Plain (not XOR-masked) tokens, so the header value equals the cookie value
+                        .csrfTokenRequestHandler(new CsrfTokenRequestAttributeHandler())
+                        // AuthTokenFilter authenticates every request from the JWT cookie, which Spring
+                        // would treat as a fresh login and rotate the token each time. The API has no
+                        // server session to fixate, so keep the token stable.
+                        .sessionAuthenticationStrategy(new NullAuthenticatedSessionStrategy())
+                        // No session exists before these, so there's nothing to forge yet
+                        .ignoringRequestMatchers("/api/auth/signin", "/api/auth/signup", "/h2-console/**"))
                 .cors(Customizer.withDefaults())
                 .exceptionHandling(exception -> exception.authenticationEntryPoint(unauthorizedHandler))
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> {
                         auth.requestMatchers("/api/auth/**").permitAll()
+                                // Spring forwards errors (e.g. a 403 CSRF rejection) to /error; if that
+                                // page needed a login, every error would turn into a misleading 401
+                                .requestMatchers("/error").permitAll()
                                 .requestMatchers("/v3/api-docs/**").permitAll()
                                 .requestMatchers("/swagger-ui/**").permitAll()
                                 .requestMatchers("/images/**").permitAll()
