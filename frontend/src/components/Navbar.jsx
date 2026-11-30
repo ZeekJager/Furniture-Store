@@ -2,7 +2,7 @@ import { BsCart3, BsMoonFill, BsSunFill } from "react-icons/bs";
 import { FaBarsStaggered } from "react-icons/fa6";
 import { NavLink } from "react-router-dom";
 import NavLinks from "./NavLinks";
-import logo from "../assets/logo.svg";
+import logo from "../assets/logo.webp";
 
 import { useDispatch, useSelector } from "react-redux";
 import { toggleTheme } from "../features/user/userSlice";
@@ -23,7 +23,7 @@ const Navbar = () => {
         <div className="navbar-start">
           {/* TITLE */}
           <NavLink to="/" className="hidden lg:flex btn text-3xl items-center">
-            <img src={logo} alt="Deluxe Store" />
+            <img src={logo} alt="Deluxe Store" width={50} height={32} />
           </NavLink>
           {/* DROPDOWN */}
           <div className="dropdown">

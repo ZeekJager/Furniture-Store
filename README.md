@@ -53,6 +53,20 @@ Open http://localhost:4321. The demo account is `user1` / `password1`.
 GitHub Actions runs each app's workflow only when that app's folder changes: `backend.yml` runs
 `./mvnw verify`, and `frontend.yml` runs lint, tests and the production build.
 
+## Performance
+
+Measured on the production build (`npm run build`) and with Hibernate statistics:
+
+| | Before | After |
+| --- | --- | --- |
+| Hero carousel images (4) | 726 kB | 107 kB |
+| Logo | 36 kB (a PNG wrapped in an SVG) | 7 kB WebP |
+| Main JavaScript bundle (gzip) | 118.9 kB | 117.0 kB; About, Contact, Login, Register, Checkout and Orders load on demand |
+| SQL statements for one page of 9 products | 22 | 4 |
+
+Most of the main bundle is React, React Router, axios, React Query and Redux. The app's own code
+is about 9 kB gzipped.
+
 ## History
 
 This repository merges two earlier repositories with `git subtree`, so their full commit

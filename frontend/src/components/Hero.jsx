@@ -9,7 +9,7 @@ const carouselImages = [
   { src: hero1, alt: "Linen daybed with cushions and a woven pouf in a bright, minimal room" },
   { src: hero2, alt: "Round wooden dining table with rattan chairs under paper pendant lamps" },
   { src: hero3, alt: "Brown sectional sofa facing a wall-mounted TV on a wood-panelled wall" },
-  { src: hero4, alt: "Bedroom with a white tufted headboard, brown bedding and a tall wardrobe" },
+  { src: hero4, alt: "Bedroom with a white headboard, a bedside lamp and a tall wooden wardrobe" },
 ];
 const Hero = () => {
   return (
