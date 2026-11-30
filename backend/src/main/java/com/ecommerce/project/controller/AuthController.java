@@ -27,6 +27,7 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.AuthenticationException;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.web.csrf.CsrfToken;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.*;
@@ -166,6 +167,16 @@ public class AuthController {
 
         return ResponseEntity.ok().body(response);
     }
+    @Operation(summary = "Get a CSRF token",
+            description = "Returns the token to send in the X-XSRF-TOKEN header on POST, PUT and DELETE requests. "
+                    + "Also sets the matching XSRF-TOKEN cookie.")
+    @ApiResponses(@ApiResponse(responseCode = "200", description = "Token issued"))
+    @GetMapping("/csrf")
+    public Map<String, String> csrfToken(CsrfToken token) {
+        // Reading the token makes Spring write the XSRF-TOKEN cookie on this response
+        return Map.of("headerName", token.getHeaderName(), "token", token.getToken());
+    }
+
     @Operation(summary = "User logout", description = "Logs out the currently authenticated user")
     @ApiResponses(@ApiResponse(responseCode = "200", description = "User signed out successfully"))
     @PostMapping("/signout")

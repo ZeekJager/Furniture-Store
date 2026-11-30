@@ -8,6 +8,7 @@ import org.springframework.http.MediaType;
 import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.web.servlet.MockMvc;
 
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -32,25 +33,25 @@ class EndpointAuthorizationTest {
 
     @Test
     void anonymousCannotCreateCategories() throws Exception {
-        mvc.perform(post("/api/admin/categories").contentType(MediaType.APPLICATION_JSON).content(CATEGORY_JSON))
+        mvc.perform(post("/api/admin/categories").with(csrf()).contentType(MediaType.APPLICATION_JSON).content(CATEGORY_JSON))
                 .andExpect(status().isUnauthorized());
-        mvc.perform(post("/api/public/categories").contentType(MediaType.APPLICATION_JSON).content(CATEGORY_JSON))
+        mvc.perform(post("/api/public/categories").with(csrf()).contentType(MediaType.APPLICATION_JSON).content(CATEGORY_JSON))
                 .andExpect(status().isUnauthorized());
     }
 
     @Test
     void anonymousCannotDeleteProducts() throws Exception {
-        mvc.perform(delete("/api/admin/products/1")).andExpect(status().isUnauthorized());
+        mvc.perform(delete("/api/admin/products/1").with(csrf())).andExpect(status().isUnauthorized());
     }
 
     @Test
     @WithMockUser(roles = "USER")
     void customerCannotUseAdminEndpoints() throws Exception {
-        mvc.perform(delete("/api/admin/products/1")).andExpect(status().isForbidden());
-        mvc.perform(delete("/api/admin/categories/1")).andExpect(status().isForbidden());
-        mvc.perform(post("/api/admin/categories").contentType(MediaType.APPLICATION_JSON).content(CATEGORY_JSON))
+        mvc.perform(delete("/api/admin/products/1").with(csrf())).andExpect(status().isForbidden());
+        mvc.perform(delete("/api/admin/categories/1").with(csrf())).andExpect(status().isForbidden());
+        mvc.perform(post("/api/admin/categories").with(csrf()).contentType(MediaType.APPLICATION_JSON).content(CATEGORY_JSON))
                 .andExpect(status().isForbidden());
-        mvc.perform(put("/api/products/1/image")).andExpect(status().isForbidden());
+        mvc.perform(put("/api/products/1/image").with(csrf())).andExpect(status().isForbidden());
     }
 
     @Test
