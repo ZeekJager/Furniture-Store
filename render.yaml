@@ -1,0 +1,38 @@
+# Render Blueprint for the Deluxe Store API. In Render: New > Blueprint > pick this repo.
+# The database is Neon Postgres (free tier); paste its connection details when Render asks.
+services:
+  - type: web
+    name: deluxe-store-api
+    runtime: docker
+    plan: free
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/public/categories
+    # Only redeploy when the backend changes
+    buildFilter:
+      paths: ["backend/**"]
+    envVars:
+      - key: SPRING_DATASOURCE_URL
+        sync: false # jdbc:postgresql://<neon-host>/<db>?sslmode=require
+      - key: SPRING_DATASOURCE_USERNAME
+        sync: false
+      - key: SPRING_DATASOURCE_PASSWORD
+        sync: false
+      - key: SPRING_DATASOURCE_DRIVER_CLASS_NAME
+        value: org.postgresql.Driver
+      - key: JWT_SECRET
+        generateValue: true # random base64 value, created once by Render
+      - key: JWT_COOKIE_SECURE
+        value: "true"
+      # The browser only talks to the Vercel site, which forwards /api here,
+      # so cookies are first-party and Lax works (also in Safari)
+      - key: JWT_COOKIE_SAMESITE
+        value: Lax
+      - key: FRONTEND_URL
+        sync: false # https://<your-site>.vercel.app
+      - key: IMAGE_BASE_URL
+        sync: false # https://<your-site>.vercel.app/images
+      - key: SPRING_H2_CONSOLE_ENABLED
+        value: "false"
+      - key: SEED_PRODUCTS
+        value: "true"
