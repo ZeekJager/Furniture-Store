@@ -1,36 +1,66 @@
-# Furniture Inventory and Display System
+# Deluxe Store storefront
 
-This project is a simple web application for managing and displaying furniture items. It allows users to track inventory, organize furniture details, and display them nicely for customers or internal use.
+The React storefront for Deluxe Store: browse and filter furniture, pick a colour, keep a cart,
+sign in, check out and see your order history. Part of the
+[Deluxe Store monorepo](../README.md). It talks to the [Spring Boot API](../backend/README.md).
 
-## ✨ Features
-- Add, edit, and delete furniture items
-- View detailed information (name, type, price, quantity, etc.)
-- Search and filter furniture based on different categories
-- Simple and clean display for easy viewing
-- Manage inventory quantities
+**Stack:** React 18, Vite 6, React Router 6 (loaders, actions, lazy routes), TanStack Query,
+Redux Toolkit, axios, Tailwind CSS with DaisyUI, Vitest and Testing Library.
 
-## 🛠 Technologies Used
-- **Frontend:** React, Tailwind CSS
-- **Backend:** SpringBoot 3
-- **Database:** PostgreSQL
+## Run it
 
-## 🎯 Purpose
-The goal of this project is to practice building full-stack applications by handling inventory management tasks and improving frontend and backend development skills.
+Start the API first (see the backend README), then:
 
-## 🚀 Future Improvements
-- Add user authentication (Admin Login)
-- Add image uploads for furniture items
-- Create a shopping cart or inquiry form for customers
-- Improve search and filter options
+```bash
+cp .env.example .env.local
+npm install
+npm run dev
+```
 
-## 📸 Screenshots
-*(To be Added)*
+Open http://localhost:4321 and use **try the demo account** to sign in as `user1`.
 
-## 🧑‍💻 Installation
-1. Clone the repository
-2. Set up the PostgreSQL database with the provided SQL file (if available)
-3. Update database configuration settings in the SpringBoot application files
-4. Run the project on your local server
+The dev server runs on port 4321 because Windows reserves a range around Vite's default 5173 on
+some machines. It proxies `/api` and `/images` to `BACKEND_URL`, so in development the browser
+sees one origin and the auth cookie needs no CORS setup.
 
-## 🤝 Contribution
-Feel free to fork the repository, submit pull requests, or suggest improvements. Contributions are always welcome!
+| Script | What it does |
+| --- | --- |
+| `npm run dev` | Dev server with hot reload (React Query Devtools: the flower button, bottom left) |
+| `npm test` / `npm run test:watch` | Unit tests once, or on every change |
+| `npm run lint` | ESLint (CI requires 0 problems) |
+| `npm run build` / `npm run preview` | Production build, and a local server for it |
+
+## How it works
+
+```
+src/api/         the only code that knows the API: axios client, CSRF handling, and
+                 adapters that turn Spring DTOs into the shapes components use
+src/pages/       one file per route; data loads in React Router loaders, forms post to actions
+src/components/  UI pieces (filters, product grid, cart, checkout form, navbar)
+src/features/    Redux slices: the cart (saved in localStorage) and the signed-in user and theme
+```
+
+- **Data fetching.** Route loaders call TanStack Query, which caches products by their exact filter
+  parameters, so going back to a page is instant.
+- **Adapter layer.** Components never see backend field names. `src/api/adapters.js` maps
+  `productName` to `title`, `specialPrice` to `price`, 0-based pages to 1-based, and so on, so an
+  API change touches one file.
+- **Cart.** It lives in the browser while shopping, so it works signed out and survives a reload.
+  At checkout it's synced to the server in one request, then the order is placed.
+- **Auth.** Signing in sets an HttpOnly cookie that JavaScript can't read. The app only stores the
+  user's id, name and roles.
+- **CSRF.** `src/api/client.js` fetches a token from `GET /api/auth/csrf` once, sends it on every
+  POST, PUT and DELETE, and retries once with a fresh token if it's rejected.
+- **Code splitting.** About, Contact, Login, Register, Checkout and Orders load on demand.
+
+## Configuration
+
+| Variable | Used by | Value |
+| --- | --- | --- |
+| `BACKEND_URL` | dev server proxy | where the API runs locally, default `http://localhost:8080` |
+| `VITE_API_URL` | production build | full API URL, e.g. `https://<your-api>.onrender.com/api`. Leave it empty locally. |
+
+## Credits
+
+The storefront UI started from John Smilga's React course project. The Spring Boot integration,
+the adapter layer, cookie auth, CSRF handling, tests and the fixes were written for this project.
