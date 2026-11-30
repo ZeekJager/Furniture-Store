@@ -6,6 +6,12 @@
     @apply mx-auto max-w-6xl px-8;
   }
 }
+
+/* The theme toggle's checkbox is invisible, so show keyboard focus on its label instead */
+.swap:has(input:focus-visible) {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
 .react-query-devtools-button {
   display: none !important;
 }
