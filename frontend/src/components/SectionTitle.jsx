@@ -1,8 +1,15 @@
-const SectionTitle = ({ text }) => {
+import Reveal from './Reveal';
+
+// eyebrow: optional small label above the heading
+const SectionTitle = ({ text, eyebrow, children }) => {
   return (
-    <div className='border-b border-base-300 pb-5'>
-      <h2 className='text-3xl font-medium tracking-wider capitalize'>{text}</h2>
-    </div>
+    <Reveal className='flex flex-wrap items-end justify-between gap-6 border-b border-base-300 pb-6'>
+      <div>
+        {eyebrow && <p className='eyebrow mb-3'>{eyebrow}</p>}
+        <h2 className='display text-4xl sm:text-5xl'>{text}</h2>
+      </div>
+      {children}
+    </Reveal>
   );
 };
 export default SectionTitle;

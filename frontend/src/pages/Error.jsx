@@ -1,33 +1,27 @@
 import { useRouteError, Link } from 'react-router-dom';
+import { Lines } from '../components/Reveal';
 
 const Error = () => {
   const error = useRouteError();
-  console.log(error);
-
-  if (error.status === 404) {
-    return (
-      <main className='grid min-h-[100vh] place-items-center px-8'>
-        <div className='text-center'>
-          <p className='text-9xl font-semibold text-primary'>404</p>
-          <h1 className='mt-4 text-3xl font-bold tracking-tight sm:text-5xl'>
-            page not found
-          </h1>
-          <p className='mt-6 text-lg leading-7'>
-            Sorry, we couldn’t find the page you’re looking for.
-          </p>
-          <div className='mt-10'>
-            <Link to='/' className='btn btn-secondary'>
-              go back home
-            </Link>
-          </div>
-        </div>
-      </main>
-    );
-  }
+  console.error(error);
+  const notFound = error?.status === 404;
 
   return (
-    <main className='grid min-h-[100vh] place-items-center px-8'>
-      <h4 className='text-center font-bold text-4xl'>there was an error...</h4>
+    <main className='grid min-h-screen place-items-center bg-forest px-5 text-center text-cream'>
+      <div>
+        <p className='display animate-float text-[clamp(7rem,25vw,16rem)] text-oak'>{notFound ? '404' : 'Oops'}</p>
+        <h1 className='display lines-animate mt-2 text-4xl sm:text-6xl'>
+          <Lines lines={notFound ? ['This room', 'is empty'] : ['Something', 'went wrong']} />
+        </h1>
+        <p className='mx-auto mt-6 max-w-md animate-fade-up leading-7 opacity-80 [animation-delay:300ms]'>
+          {notFound
+            ? 'We couldn’t find the page you’re looking for.'
+            : 'Please try again in a moment.'}
+        </p>
+        <Link to='/' className='btn btn-secondary mt-10 animate-fade-up px-8 [animation-delay:450ms]'>
+          Go back home
+        </Link>
+      </div>
     </main>
   );
 };

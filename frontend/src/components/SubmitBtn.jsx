@@ -12,8 +12,8 @@ const SubmitBtn = ({ text }) => {
     >
       {isSubmitting ? (
         <>
-          <span className='loading loading-spinner'></span>
-          sending...
+          <span className='loading loading-spinner loading-sm'></span>
+          sending…
         </>
       ) : (
         text || 'submit'

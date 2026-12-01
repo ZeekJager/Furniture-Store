@@ -1,10 +1,132 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    @apply bg-base-100 font-sans text-base-content;
+  }
+  ::selection {
+    @apply bg-secondary text-secondary-content;
+  }
+}
+
 @layer components {
   .align-element {
-    @apply mx-auto max-w-6xl px-8;
+    @apply mx-auto max-w-7xl px-5 sm:px-8;
   }
+
+  /* Big condensed uppercase headings */
+  .display {
+    @apply font-display uppercase leading-[0.95] tracking-tight;
+  }
+
+  /* Small monospace labels above headings and on prices */
+  .eyebrow {
+    @apply font-mono text-xs uppercase tracking-[0.2em] opacity-70;
+  }
+
+  /* Underline that grows from the left on hover */
+  .link-grow {
+    @apply relative;
+  }
+  .link-grow::after {
+    content: "";
+    @apply absolute -bottom-0.5 left-0 h-px w-full origin-left scale-x-0 bg-current transition-transform duration-300 ease-out;
+  }
+  .link-grow:hover::after,
+  .link-grow.active::after {
+    @apply scale-x-100;
+  }
+
+  .btn {
+    @apply font-mono text-xs uppercase tracking-[0.15em];
+  }
+
+  /* A soft lift for cards on hover */
+  .lift {
+    @apply transition duration-500 ease-out hover:-translate-y-1.5 hover:shadow-[0_24px_48px_-24px_rgb(0_0_0_/_0.35)];
+  }
+}
+
+/* ---- Scroll reveal (see components/Reveal.jsx) ---- */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition:
+    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Headings whose lines slide up from behind a mask */
+.line-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+}
+.line-mask > span {
+  display: block;
+}
+.reveal-lines .line-mask > span {
+  transform: translateY(110%);
+  transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(var(--reveal-delay, 0ms) + var(--line, 0) * 110ms);
+}
+.reveal-lines.is-visible .line-mask > span {
+  transform: none;
+}
+
+/* Same, but plays on page load (the hero heading) */
+.lines-animate .line-mask > span {
+  animation: line-up 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(100ms + var(--line, 0) * 120ms);
+}
+@keyframes line-up {
+  from {
+    transform: translateY(110%);
+  }
+  to {
+    transform: none;
+  }
+}
+/* The bar under the active hero thumbnail */
+@keyframes marquee-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes loading-bar {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(200%);
+  }
+}
+
+/* Images that settle from a slight zoom when they scroll in */
+.reveal-zoom {
+  overflow: hidden;
+}
+.reveal-zoom > img {
+  transform: scale(1.15);
+  transition: transform 1.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal-zoom.is-visible > img {
+  transform: scale(1);
 }
 
 /* The theme toggle's checkbox is invisible, so show keyboard focus on its label instead */
@@ -14,4 +136,29 @@
 }
 .react-query-devtools-button {
   display: none !important;
+}
+
+.Toastify__toast {
+  @apply rounded-2xl font-sans;
+}
+
+/* Respect people who turn animations off */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+  .reveal,
+  .reveal-lines .line-mask > span,
+  .reveal-zoom > img {
+    opacity: 1;
+    transform: none;
+  }
 }

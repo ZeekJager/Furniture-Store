@@ -9,8 +9,8 @@ const FormRange = ({ label, name, size, price }) => {
   return (
     <div className='form-control'>
       <label htmlFor={name} className='label cursor-pointer'>
-        <span className='label-text capitalize'>{label}</span>
-        <span>{formatPrice(selectedPrice)}</span>
+        <span className='label-text font-mono text-[11px] uppercase tracking-[0.15em] opacity-80'>{label}</span>
+        <span className='font-mono text-xs'>{formatPrice(selectedPrice)}</span>
       </label>
       <input
         type='range'
@@ -22,9 +22,9 @@ const FormRange = ({ label, name, size, price }) => {
         className={`range range-primary ${size}`}
         step={step}
       />
-      <div className='w-full flex justify-between text-xs px-2 mt-2'>
-        <span className='font-bold text-md'>0</span>
-        <span className='font-bold text-md'>Max : {formatPrice(maxPrice)}</span>
+      <div className='mt-2 flex w-full justify-between px-1 font-mono text-[10px] uppercase tracking-wider opacity-60'>
+        <span>0</span>
+        <span>Max {formatPrice(maxPrice)}</span>
       </div>
     </div>
   );

@@ -7,6 +7,18 @@ sign in, check out and see your order history. Part of the
 **Stack:** React 18, Vite 6, React Router 6 (loaders, actions, lazy routes), TanStack Query,
 Redux Toolkit, axios, Tailwind CSS with DaisyUI, Vitest and Testing Library.
 
+## Design
+
+- **Themes:** `deluxe` (forest green on warm cream) and `deluxe-dark`, defined as DaisyUI themes in
+  `tailwind.config.js`. The moon/sun button switches them and the choice is saved.
+- **Type:** Anton for headings (`.display`), Inter for text and JetBrains Mono for small labels
+  and prices (`.eyebrow`), loaded from Google Fonts in `index.html`.
+- **Motion:** `components/Reveal.jsx` fades and slides sections in as they scroll into view, and
+  `<Lines>` slides headings up line by line. The hero cycles through rooms, the room band
+  scrolls, the "Made to be lived in" photo moves with a slight parallax and each page fades in on
+  navigation. All of it is plain CSS and `IntersectionObserver`, with no animation library, and
+  it switches off when the system asks for reduced motion.
+
 ## Run it
 
 Start the API first (see the backend README), then:

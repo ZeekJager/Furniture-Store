@@ -1,8 +1,14 @@
+import { Link } from 'react-router-dom';
+import { BsX } from 'react-icons/bs';
 import { formatPrice, generateAmountOptions } from '../utils';
 import { removeItem, editItem } from '../features/cart/cartSlice';
 import { useDispatch } from 'react-redux';
+
 const CartItem = ({ cartItem }) => {
   const dispatch = useDispatch();
+  const { cartID, productID, title, price, image, amount, company, productColor } = cartItem;
+  // One select per row, so each needs its own id for its label
+  const amountId = `amount-${cartID}`;
 
   const removeItemFromTheCart = () => {
     dispatch(removeItem({ cartID }));
@@ -11,64 +17,50 @@ const CartItem = ({ cartItem }) => {
     dispatch(editItem({ cartID, amount: parseInt(e.target.value) }));
   };
 
-  const { cartID, title, price, image, amount, company, productColor } =
-    cartItem;
-
   return (
-    <article
-      key={cartID}
-      className='mb-12 flex flex-col gap-y-4 sm:flex-row flex-wrap border-b border-base-300 pb-6 last:border-b-0'
-    >
-      {/* IMAGE */}
-      <img
-        src={image}
-        alt={title}
-        className='h-24 w-24 rounded-lg sm:h-32 sm:w-32 object-cover'
-      />
-      {/* INFO */}
-      <div className='sm:ml-16 sm:w-48'>
-        {/* TITLE */}
-        <h3 className='capitalize font-medium'>{title}</h3>
-        {/* COMPANY */}
-        <h4 className='mt-2 capitalize text-sm text-neutral-content'>
-          {company}
-        </h4>
-        {/* COLOR */}
-        <p className='mt-4 text-sm capitalize flex items-center gap-x-2'>
-          color :
-          <span
-            className='badge badge-sm'
-            style={{ backgroundColor: productColor }}
-          ></span>
-        </p>
-      </div>
-      <div className='sm:ml-12'>
-        {/* AMOUNT */}
-        <div className='form-control max-w-xs'>
-          <label htmlFor='amount' className='label p-0'>
-            <span className='label-text'>Amount</span>
-          </label>
-          <select
-            name='amount'
-            id='amount'
-            className='mt-2 select select-base select-bordered select-xs'
-            value={amount}
-            onChange={handleAmount}
-          >
-            {generateAmountOptions(amount + 5)}
-          </select>
+    <article className='flex animate-fade-up gap-5 border-b border-base-300 py-6 first:pt-0 last:border-b-0 sm:gap-8'>
+      <Link to={`/products/${productID}`} className='h-28 w-24 shrink-0 overflow-hidden rounded-xl sm:h-36 sm:w-32'>
+        <img src={image} alt={title} className='h-full w-full object-cover transition duration-500 hover:scale-105' />
+      </Link>
+      <div className='flex flex-1 flex-col gap-4 sm:flex-row sm:justify-between'>
+        <div>
+          <h3 className='font-display text-xl uppercase tracking-wide'>{title}</h3>
+          {company && <p className='eyebrow mt-1'>{company}</p>}
+          <p className='mt-3 flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.15em] opacity-70'>
+            Colour
+            <span
+              className='inline-block h-4 w-4 rounded-full border border-base-300'
+              style={{ backgroundColor: productColor }}
+              aria-label={productColor}
+            ></span>
+          </p>
         </div>
-        {/* REMOVE */}
-        <button
-          className='mt-2 link link-primary link-hover text-sm'
-          onClick={removeItemFromTheCart}
-        >
-          remove
-        </button>
+        <div className='flex items-end gap-6 sm:flex-col sm:items-end sm:justify-between'>
+          <p className='font-mono'>{formatPrice(price)}</p>
+          <div className='flex items-center gap-3'>
+            <label htmlFor={amountId} className='sr-only'>
+              Amount
+            </label>
+            <select
+              id={amountId}
+              name='amount'
+              className='select select-bordered select-sm rounded-xl bg-base-100 font-mono'
+              value={amount}
+              onChange={handleAmount}
+            >
+              {generateAmountOptions(amount + 5)}
+            </select>
+            <button
+              type='button'
+              className='btn btn-circle btn-ghost btn-sm'
+              onClick={removeItemFromTheCart}
+              aria-label={`Remove ${title}`}
+            >
+              <BsX className='h-5 w-5' aria-hidden='true' />
+            </button>
+          </div>
+        </div>
       </div>
-
-      {/* PRICE */}
-      <p className='font-medium sm:ml-auto'>{formatPrice(price)}</p>
     </article>
   );
 };

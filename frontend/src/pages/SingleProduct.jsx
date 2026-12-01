@@ -4,6 +4,7 @@ import { productQuery } from "../api/products";
 import { Link } from "react-router-dom";
 import { useState } from "react";
 import { useDispatch } from "react-redux";
+import { BsBag, BsTruck, BsBoxSeam } from "react-icons/bs";
 import { addItem } from "../features/cart/cartSlice";
 
 export const loader =
@@ -53,97 +54,96 @@ const SingleProduct = () => {
 
   return (
     <section>
-      <div className="text-md breadcrumbs">
+      <nav className="breadcrumbs eyebrow" aria-label="Breadcrumb">
         <ul>
           <li>
-            <Link to="/">Home</Link>
+            <Link to="/" className="link-grow">Home</Link>
           </li>
           <li>
-            <Link to="/products">Products</Link>
+            <Link to="/products" className="link-grow">Shop</Link>
           </li>
+          <li aria-current="page">{title}</li>
         </ul>
-      </div>
-      {/* PRODUCT */}
-      <div className="mt-6 grid gap-y-8 lg:grid-cols-2 lg:gap-x-16">
+      </nav>
+      <div className="mt-8 grid gap-y-10 lg:grid-cols-2 lg:gap-x-16">
         {/* IMAGE */}
-        <img
-          src={image}
-          alt={title}
-          className="w-96 h-96 object-cover rounded-lg lg:w-full"
-        />
-        {/* PRODUCT */}
-        <div>
-          <h1 className="capitalize text-3xl font-bold">{title}</h1>
-          <h4 className="text-xl text-neutral-content font-bold mt-2">
-            {company}
-          </h4>
-          <p className="mt-3 text-xl flex items-center gap-x-3">
+        <div className="group relative aspect-square overflow-hidden rounded-box bg-base-200 animate-ken-burns lg:sticky lg:top-28 lg:self-start">
+          <img
+            src={image}
+            alt={title}
+            className="h-full w-full object-cover transition duration-700 ease-out group-hover:scale-110"
+          />
+          {discount > 0 && (
+            <span className="badge badge-accent absolute left-5 top-5 font-mono">-{discount}%</span>
+          )}
+        </div>
+        {/* DETAILS */}
+        <div className="animate-fade-up [animation-delay:150ms]">
+          {company && <p className="eyebrow">{company}</p>}
+          <h1 className="display mt-3 text-5xl sm:text-6xl">{title}</h1>
+          <p className="mt-6 flex items-baseline gap-x-3 font-mono text-2xl">
             {formatPrice(price)}
             {discount > 0 && (
-              <>
-                <span className="text-base line-through opacity-60">
-                  {formatPrice(originalPrice)}
-                </span>
-                <span className="badge badge-secondary">-{discount}%</span>
-              </>
+              <span className="text-base line-through opacity-50">{formatPrice(originalPrice)}</span>
             )}
           </p>
-          <div className="mt-3 flex gap-x-2">
-            {freeShipping && <span className="badge badge-outline">Free shipping</span>}
-            <span className="badge badge-ghost">
+          <div className="mt-6 flex flex-wrap gap-2 font-mono text-[11px] uppercase tracking-[0.15em]">
+            {freeShipping && (
+              <span className="flex items-center gap-2 rounded-full bg-base-200 px-4 py-2">
+                <BsTruck aria-hidden="true" /> Free shipping
+              </span>
+            )}
+            <span className="flex items-center gap-2 rounded-full bg-base-200 px-4 py-2">
+              <BsBoxSeam aria-hidden="true" />
               {stock > 0 ? `${stock} in stock` : "Out of stock"}
             </span>
           </div>
-          <p className="mt-6 leading-8">{description}</p>
-          {/* COLORS */}
-          <div className="mt-6">
-            <h4 className="text-md font-medium tracking-wider capitalize">
-              colors
-            </h4>
-            <div className="mt-2">
-              {colors.map((color) => {
-                return (
+          <p className="mt-8 max-w-prose leading-8 opacity-80">{description}</p>
+
+          <div className="mt-10 grid gap-8 border-t border-base-300 pt-8 sm:grid-cols-2">
+            {/* COLORS */}
+            <div>
+              <p className="eyebrow">Colour</p>
+              <div className="mt-3 flex gap-3">
+                {colors.map((color) => (
                   <button
                     key={color}
                     type="button"
-                    className={`badge w-6 h-6 mr-2 ${
-                      color === productColor && "border-2 border-secondary"
+                    className={`h-9 w-9 rounded-full border border-base-300 transition duration-300 hover:scale-110 ${
+                      color === productColor ? "ring-2 ring-primary ring-offset-2 ring-offset-base-100" : ""
                     }`}
                     style={{ backgroundColor: color }}
                     aria-label={`Colour ${color}`}
                     aria-pressed={color === productColor}
                     onClick={() => setProductColor(color)}
                   ></button>
-                );
-              })}
+                ))}
+              </div>
+            </div>
+            {/* AMOUNT */}
+            <div>
+              <label className="eyebrow block" htmlFor="amount">
+                Amount
+              </label>
+              <select
+                className="select select-bordered mt-3 w-full max-w-[10rem] rounded-xl bg-base-100 font-mono"
+                id="amount"
+                value={amount}
+                onChange={handleAmount}
+              >
+                {generateAmountOptions(Math.min(stock, 20))}
+              </select>
             </div>
           </div>
-          {/* AMOUNT */}
-          <div className="form-control w-full max-w-xs">
-            <label className="label" htmlFor="amount">
-              <h4 className="text-md font-medium -tracking-wider capitalize">
-                amount
-              </h4>
-            </label>
-            <select
-              className="select select-secondary select-bordered select-md"
-              id="amount"
-              value={amount}
-              onChange={handleAmount}
-            >
-              {generateAmountOptions(Math.min(stock, 20))}
-            </select>
-          </div>
           {/* CART BTN */}
-          <div className="mt-10">
-            <button
-              className="btn btn-secondary btn-md"
-              onClick={addToCart}
-              disabled={stock < 1}
-            >
-              Add To Cart
-            </button>
-          </div>
+          <button
+            className="btn btn-primary group mt-10 w-full gap-3 sm:w-auto sm:px-12"
+            onClick={addToCart}
+            disabled={stock < 1}
+          >
+            <BsBag className="transition-transform duration-300 group-hover:-translate-y-0.5" aria-hidden="true" />
+            Add to cart
+          </button>
         </div>
       </div>
     </section>

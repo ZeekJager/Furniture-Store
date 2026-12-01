@@ -10,25 +10,22 @@ const ProductsContainer = () => {
 
   const [layout, setLayout] = useState('grid');
 
-  const setActiveStyles = (pattern) => {
-    return `text-xl btn btn-circle btn-sm ${
-      pattern === layout
-        ? 'btn-primary text-primary-content'
-        : 'btn-ghost text-based-content'
-    }`;
-  };
+  const setActiveStyles = (pattern) =>
+    `btn btn-circle btn-sm text-base ${pattern === layout ? 'btn-primary' : 'btn-ghost'}`;
 
   return (
     <>
       {/* HEADER */}
-      <div className='flex justify-between items-center mt-8 border-b border-base-300 pb-5'>
-        <h4 className='font-medium text-md'>
-          {totalProducts} product{totalProducts > 1 && 's'}
-        </h4>
+      <div className='mt-10 flex items-center justify-between border-b border-base-300 pb-5'>
+        <p className='eyebrow'>
+          {totalProducts} product{totalProducts !== 1 && 's'}
+        </p>
         <div className='flex gap-x-2'>
           <button
             type='button'
             onClick={() => setLayout('grid')}
+            aria-label='Show as grid'
+            aria-pressed={layout === 'grid'}
             className={setActiveStyles('grid')}
           >
             <BsFillGridFill />
@@ -36,6 +33,8 @@ const ProductsContainer = () => {
           <button
             type='button'
             onClick={() => setLayout('list')}
+            aria-label='Show as list'
+            aria-pressed={layout === 'list'}
             className={setActiveStyles('list')}
           >
             <BsList />
@@ -45,9 +44,10 @@ const ProductsContainer = () => {
       {/* PRODUCTS */}
       <div>
         {totalProducts === 0 ? (
-          <h5 className='text-2xl mt-16'>
-            Sorry, no products matched your search...
-          </h5>
+          <div className='mt-20 text-center'>
+            <p className='display text-4xl'>Nothing matched</p>
+            <p className='mt-3 opacity-70'>Try a different search or reset the filters.</p>
+          </div>
         ) : layout === 'grid' ? (
           <ProductsGrid />
         ) : (

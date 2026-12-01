@@ -1,4 +1,4 @@
-import { FeaturedProducts, Hero } from '../components';
+import { FeaturedProducts, Hero, Marquee, Promises, Showcase } from '../components';
 import { featuredProductsQuery } from '../api/products';
 
 export const loader = (queryClient) => async () => {
@@ -6,11 +6,16 @@ export const loader = (queryClient) => async () => {
   return { products };
 };
 
+const ROOMS = ['Living room', 'Bedroom', 'Dining', 'Office', 'Café & bar', 'Mattresses', 'Kitchen cabinets'];
+
 const Landing = () => {
   return (
     <>
       <Hero />
+      <Marquee items={ROOMS} />
       <FeaturedProducts />
+      <Showcase />
+      <Promises />
     </>
   );
 };

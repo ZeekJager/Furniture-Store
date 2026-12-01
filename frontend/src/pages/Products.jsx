@@ -1,4 +1,4 @@
-import { Filters, PaginationContainer, ProductsContainer } from '../components';
+import { Filters, PaginationContainer, ProductsContainer, SectionTitle } from '../components';
 import { filterOptionsQuery, productsQuery } from '../api/products';
 
 export const loader =
@@ -19,7 +19,10 @@ export const loader =
 const Products = () => {
   return (
     <>
-      <Filters />
+      <SectionTitle eyebrow='The collection' text='Shop every room' />
+      <div className='mt-10'>
+        <Filters />
+      </div>
       <ProductsContainer />
       <PaginationContainer />
     </>

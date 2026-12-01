@@ -3,40 +3,41 @@ import day from 'dayjs';
 import { formatPrice } from '../utils';
 
 const OrdersList = () => {
-  const { orders, meta } = useLoaderData();
+  const { orders } = useLoaderData();
 
   return (
-    <div className='mt-8'>
-      <h4 className='mb-4 capitalize'>
-        total orders : {meta.pagination.total}
-      </h4>
-      <div className='overflow-x-auto'>
-        <table className='table table-zebra'>
-          <thead>
-            <tr>
-              <th>Order</th>
-              <th>Date</th>
-              <th>Items</th>
-              <th>Total</th>
-              <th className='hidden sm:table-cell'>Status</th>
-            </tr>
-          </thead>
-          <tbody>
-            {orders.map((order) => {
-              const { id, date, numItems, total, status } = order;
-              return (
-                <tr key={id}>
-                  <td>#{id}</td>
-                  <td>{day(date).format('MMM D, YYYY')}</td>
-                  <td>{numItems}</td>
-                  <td>{formatPrice(total)}</td>
-                  <td className='hidden sm:table-cell'>{status}</td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
-      </div>
+    <div className='mt-10 overflow-x-auto rounded-box border border-base-300'>
+      <table className='table'>
+        <thead className='bg-base-200 font-mono text-[11px] uppercase tracking-[0.15em]'>
+          <tr>
+            <th>Order</th>
+            <th>Date</th>
+            <th>Items</th>
+            <th>Total</th>
+            <th className='hidden sm:table-cell'>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          {orders.map((order, index) => {
+            const { id, date, numItems, total, status } = order;
+            return (
+              <tr
+                key={id}
+                className='animate-fade-up transition-colors hover:bg-base-200'
+                style={{ animationDelay: `${index * 50}ms` }}
+              >
+                <td className='font-mono'>#{id}</td>
+                <td>{day(date).format('MMM D, YYYY')}</td>
+                <td>{numItems}</td>
+                <td className='font-mono'>{formatPrice(total)}</td>
+                <td className='hidden sm:table-cell'>
+                  <span className='badge badge-ghost font-mono text-[11px] uppercase tracking-wider'>{status}</span>
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
     </div>
   );
 };

@@ -4,6 +4,7 @@ import {
   OrdersList,
   ComplexPaginationContainer,
   SectionTitle,
+  EmptyState,
 } from '../components';
 import { ORDERS_PAGE_SIZE, ordersQuery } from '../api/orders';
 import { getErrorMessage, isAuthError } from '../api/adapters';
@@ -48,11 +49,16 @@ export const loader =
 const Orders = () => {
   const { meta } = useLoaderData();
   if (meta.pagination.total < 1) {
-    return <SectionTitle text='You have no orders yet' />;
+    return (
+      <EmptyState
+        lines={['No orders', 'yet']}
+        text='When you place an order it will show up here with its status.'
+      />
+    );
   }
   return (
     <>
-      <SectionTitle text='Your Orders' />
+      <SectionTitle eyebrow={`${meta.pagination.total} in total`} text='Your orders' />
       <OrdersList />
       <ComplexPaginationContainer />
     </>
