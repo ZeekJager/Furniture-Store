@@ -5,6 +5,37 @@
 
 A full-stack furniture store: a React storefront backed by a Spring Boot API, in one repository.
 
+![Deluxe Store home page: a forest-green hero reading "Quiet comfort, made to last" beside a cream sofa](docs/screenshots/home.webp)
+
+## Screenshots
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/home-featured.webp" alt="Featured products: a beige sectional, a king platform bed and a tufted queen bed"><br><sub><b>Featured pieces</b> with discount badges and hover motion</sub></td>
+    <td width="50%"><img src="docs/screenshots/home-showcase.webp" alt="Full-width room photo with the heading Made to be lived in"><br><sub><b>"Made to be lived in"</b>, a parallax room photo</sub></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/shop.webp" alt="Shop page with search, category, company, sort, price and free-shipping filters"><br><sub><b>Shop</b>: search, filter, sort, grid or list</sub></td>
+    <td><img src="docs/screenshots/product.webp" alt="Product page for a green velvet three-seat sofa with colour and amount pickers"><br><sub><b>Product page</b>: colours, stock and add to cart</sub></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/cart.webp" alt="Cart with two items and an order summary showing shipping and 15% VAT"><br><sub><b>Cart</b> with shipping and 15% VAT</sub></td>
+    <td><img src="docs/screenshots/login.webp" alt="Split-screen login page with a room photo and a demo account button"><br><sub><b>Login</b> with a one-click demo account</sub></td>
+  </tr>
+  <tr>
+    <td colspan="2"><img src="docs/screenshots/shop-dark.webp" alt="Shop page in the dark green theme"><br><sub><b>Dark theme</b>, saved per visitor</sub></td>
+  </tr>
+</table>
+
+<p>
+  <img src="docs/screenshots/mobile-home.webp" alt="Home page on a phone showing featured pieces" width="260">
+  &nbsp;
+  <img src="docs/screenshots/mobile-product.webp" alt="Product page on a phone for a cream accent chair" width="260">
+</p>
+
+Product photos are from [Pexels](https://www.pexels.com/license/) and are free to use.
+Screenshots are of the local production build.
+
 ## Repository layout
 
 | Folder      | What it is                                          | Stack                                         |

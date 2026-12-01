@@ -11,7 +11,7 @@ import hero4 from "../assets/hero4.webp";
 const slides = [
   { src: hero1, label: "Living", alt: "Linen daybed with cushions and a woven pouf in a bright, minimal room" },
   { src: hero2, label: "Dining", alt: "Round wooden dining table with rattan chairs under paper pendant lamps" },
-  { src: hero3, label: "Lounge", alt: "Brown sectional sofa facing a wall-mounted TV on a wood-panelled wall" },
+  { src: hero3, label: "Lounge", alt: "Cream sofa in a sunlit room with white columns" },
   { src: hero4, label: "Bedroom", alt: "Bedroom with a white headboard, a bedside lamp and a tall wooden wardrobe" },
 ];
 const SLIDE_MS = 5000;
