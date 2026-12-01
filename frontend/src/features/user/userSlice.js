@@ -2,9 +2,9 @@ import { createSlice } from '@reduxjs/toolkit';
 
 const USER_KEY = 'deluxe-user';
 
-const themes = {
-  winter: 'winter',
-  dracula: 'dracula',
+export const themes = {
+  light: 'deluxe',
+  dark: 'deluxe-dark',
 };
 
 const getUserFromLocalStorage = () => {
@@ -12,7 +12,9 @@ const getUserFromLocalStorage = () => {
 };
 
 const getThemeFromLocalStorage = () => {
-  const theme = localStorage.getItem('theme') || themes.winter;
+  // Older versions saved 'winter' or 'dracula'; map them onto the new themes
+  const saved = localStorage.getItem('theme');
+  const theme = saved === 'dracula' || saved === themes.dark ? themes.dark : themes.light;
   document.documentElement.setAttribute('data-theme', theme);
   return theme;
 };
@@ -38,8 +40,7 @@ const userSlice = createSlice({
       localStorage.removeItem(USER_KEY);
     },
     toggleTheme: (state) => {
-      const { dracula, winter } = themes;
-      state.theme = state.theme === dracula ? winter : dracula;
+      state.theme = state.theme === themes.dark ? themes.light : themes.dark;
       document.documentElement.setAttribute('data-theme', state.theme);
       localStorage.setItem('theme', state.theme);
     },

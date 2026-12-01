@@ -25,25 +25,23 @@ const Header = () => {
   };
 
   return (
-    <header className="bg-neutral py-2 text-neutral-content">
-      <div className="align-element flex justify-center sm:justify-end">
+    <header className="bg-forest-deep text-cream">
+      <div className="align-element flex items-center justify-center gap-x-6 py-2 font-mono text-[11px] uppercase tracking-[0.18em] sm:justify-between">
+        <p className="hidden opacity-70 sm:block">Free delivery in Addis Ababa on selected pieces</p>
         {user ? (
-          <div className="flex gap-x-2 sm:gap-x-8 items-center">
-            <p className="text-xs sm:text-sm">Hello, {user.username}</p>
-            <button
-              className="btn btn-xs btn-outline btn-primary"
-              onClick={handleLogout}
-            >
+          <div className="flex items-center gap-x-5">
+            <p className="opacity-80">Hello, {user.username}</p>
+            <button className="link-grow" onClick={handleLogout}>
               Logout
             </button>
           </div>
         ) : (
-          <div className="flex gap-x-6 justify-center items-center">
-            <Link to="/login" className="link link-hover text-xs sm:text-sm">
+          <div className="flex items-center gap-x-5">
+            <Link to="/login" className="link-grow">
               Sign in / Demo
             </Link>
-            <Link to="/register" className="link link-hover text-xs sm:text-sm">
-              Create Account
+            <Link to="/register" className="link-grow">
+              Create account
             </Link>
           </div>
         )}

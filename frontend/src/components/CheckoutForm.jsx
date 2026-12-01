@@ -37,7 +37,10 @@ export const action =
 const CheckoutForm = () => {
   return (
     <Form method='POST' className='flex flex-col gap-y-4'>
-      <h4 className='font-medium text-xl capitalize'>shipping information</h4>
+      <div>
+        <p className='eyebrow'>Shipping</p>
+        <h3 className='display mt-2 text-3xl'>Delivery address</h3>
+      </div>
       <FormInput label='street' name='street' type='text' required minLength={5} autoComplete='address-line1' />
       <FormInput label='building / apartment' name='buildingName' type='text' required minLength={5} autoComplete='address-line2' />
       <div className='grid gap-4 sm:grid-cols-2'>
@@ -46,7 +49,7 @@ const CheckoutForm = () => {
         <FormInput label='country' name='country' type='text' defaultValue='Ethiopia' required minLength={2} autoComplete='country-name' />
         <FormInput label='postal code' name='pincode' type='text' required minLength={4} autoComplete='postal-code' />
       </div>
-      <p className='text-sm opacity-70'>Payment: cash on delivery</p>
+      <p className='flex items-center gap-2 rounded-xl bg-base-200 px-4 py-3 font-mono text-[11px] uppercase tracking-[0.15em]'>Payment · cash on delivery</p>
       <div className='mt-4'>
         <SubmitBtn text='place your order' />
       </div>

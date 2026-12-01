@@ -1,4 +1,4 @@
-import { FormInput, SubmitBtn } from '../components';
+import { AuthLayout, FormInput, SubmitBtn } from '../components';
 import { Form, Link, redirect, useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
 import { loginUser } from '../features/user/userSlice';
@@ -39,12 +39,12 @@ const Login = () => {
   };
 
   return (
-    <section className='h-screen grid place-items-center'>
-      <Form
-        method='post'
-        className='card w-96  p-8 bg-base-100 shadow-lg flex flex-col gap-y-4'
-      >
-        <h4 className='text-center text-3xl font-bold'>Login</h4>
+    <AuthLayout lines={['Welcome', 'back home']}>
+      <Form method='post' className='flex flex-col gap-y-4'>
+        <div className='mb-4'>
+          <p className='eyebrow'>Sign in</p>
+          <h1 className='display mt-2 text-5xl'>Login</h1>
+        </div>
         <FormInput
           type='text'
           label='username or email'
@@ -64,22 +64,19 @@ const Login = () => {
         </div>
         <button
           type='button'
-          className='btn btn-secondary btn-block'
+          className='btn btn-outline btn-block'
           onClick={loginAsDemoUser}
         >
           try the demo account
         </button>
-        <p className='text-center'>
-          Not a member yet?{' '}
-          <Link
-            to='/register'
-            className='ml-2 link link-hover link-primary capitalize'
-          >
-            register
+        <p className='mt-2 text-center text-sm'>
+          Not a member yet?
+          <Link to='/register' className='link-grow ml-2 font-medium text-primary'>
+            Create an account
           </Link>
         </p>
       </Form>
-    </section>
+    </AuthLayout>
   );
 };
 export default Login;

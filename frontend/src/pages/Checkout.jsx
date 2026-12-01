@@ -1,5 +1,5 @@
 import { useSelector } from 'react-redux';
-import { CheckoutForm, SectionTitle, CartTotals } from '../components';
+import { CheckoutForm, SectionTitle, CartTotals, EmptyState } from '../components';
 import { toast } from 'react-toastify';
 import { redirect } from 'react-router-dom';
 
@@ -16,14 +16,18 @@ export const loader = (store) => () => {
 const Checkout = () => {
   const cartTotal = useSelector((state) => state.cartState.cartTotal);
   if (cartTotal === 0) {
-    return <SectionTitle text='Your cart is empty' />;
+    return <EmptyState lines={['Nothing to', 'check out']} text='Your cart is empty.' />;
   }
   return (
     <>
-      <SectionTitle text='place your order' />
-      <div className='mt-8 grid gap-8 md:grid-cols-2 items-start'>
-        <CheckoutForm />
-        <CartTotals />
+      <SectionTitle eyebrow='Almost there' text='Place your order' />
+      <div className='mt-10 grid items-start gap-10 lg:grid-cols-12'>
+        <div className='rounded-box border border-base-300 p-6 sm:p-8 lg:col-span-7'>
+          <CheckoutForm />
+        </div>
+        <div className='lg:sticky lg:top-28 lg:col-span-5'>
+          <CartTotals />
+        </div>
       </div>
     </>
   );

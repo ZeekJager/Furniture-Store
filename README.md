@@ -53,7 +53,7 @@ Vercel, which forwards `/api` to Render so cookies stay first-party. Step by ste
 | | Command | What it covers |
 | --- | --- | --- |
 | Backend | `cd backend && ./mvnw test` | Admin-only endpoints, address ownership, CSRF, cart sync and checkout (JUnit, MockMvc) |
-| Frontend | `cd frontend && npm test` | Cart reducer, API adapters, URL-to-API params, form inputs (Vitest, Testing Library) |
+| Frontend | `cd frontend && npm test` | Cart reducer, API adapters, URL-to-API params, form inputs, scroll reveal (Vitest, Testing Library) |
 | Frontend | `cd frontend && npm run lint` | ESLint, must report 0 problems |
 
 GitHub Actions runs each app's workflow only when that app's folder changes: `backend.yml` runs
@@ -65,8 +65,8 @@ Measured on the production build (`npm run build`) and with Hibernate statistics
 
 | | Before | After |
 | --- | --- | --- |
-| Hero carousel images (4) | 726 kB | 107 kB |
-| Logo | 36 kB (a PNG wrapped in an SVG) | 7 kB WebP |
+| Hero images (4) | 726 kB | 176 kB (re-cropped to 880×1100 for the split hero) |
+| Logo | 36 kB (a PNG wrapped in an SVG) | none: the wordmark is text in the display font |
 | Main JavaScript bundle (gzip) | 118.9 kB | 117.0 kB; About, Contact, Login, Register, Checkout and Orders load on demand |
 | SQL statements for one page of 9 products | 22 | 4 |
 
