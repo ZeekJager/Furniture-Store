@@ -1,10 +1,12 @@
 import { useRouteError, Link } from 'react-router-dom';
 import { Lines } from '../components/Reveal';
+import { usePageTitle } from '../utils';
 
 const Error = () => {
   const error = useRouteError();
   console.error(error);
   const notFound = error?.status === 404;
+  usePageTitle(notFound ? 'Page not found' : 'Something went wrong');
 
   return (
     <main className='grid min-h-screen place-items-center bg-forest px-5 text-center text-cream'>

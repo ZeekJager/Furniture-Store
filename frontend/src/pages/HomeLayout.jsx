@@ -18,9 +18,16 @@ const HomeLayout = () => {
 
   return (
     <div className='flex min-h-screen flex-col'>
+      {/* First thing keyboard users reach: jumps past the header and navbar */}
+      <a
+        href='#main'
+        className='sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-xl focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-content'
+      >
+        Skip to content
+      </a>
       <Header />
       <Navbar />
-      <main className='flex-1'>
+      <main id='main' tabIndex={-1} className='flex-1 focus:outline-none'>
         {isPageLoading ? (
           <Loading />
         ) : (

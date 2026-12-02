@@ -9,6 +9,7 @@ import {
 import { ORDERS_PAGE_SIZE, ordersQuery } from '../api/orders';
 import { getErrorMessage, isAuthError } from '../api/adapters';
 import { logoutUser } from '../features/user/userSlice';
+import { usePageTitle } from '../utils';
 
 export const loader =
   (store, queryClient) =>
@@ -47,6 +48,7 @@ export const loader =
   };
 
 const Orders = () => {
+  usePageTitle('Orders');
   const { meta } = useLoaderData();
   if (meta.pagination.total < 1) {
     return (
@@ -58,7 +60,7 @@ const Orders = () => {
   }
   return (
     <>
-      <SectionTitle eyebrow={`${meta.pagination.total} in total`} text='Your orders' />
+      <SectionTitle as='h1' eyebrow={`${meta.pagination.total} in total`} text='Your orders' />
       <OrdersList />
       <ComplexPaginationContainer />
     </>

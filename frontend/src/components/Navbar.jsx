@@ -12,6 +12,13 @@ const Navbar = () => {
   const numItemsInCart = useSelector((state) => state.cartState.numItemsInCart);
   const isDark = useSelector((state) => state.userState.theme) === themes.dark;
 
+  // The mobile menu opens while focus is inside it (DaisyUI dropdown); track that for aria-expanded
+  const [menuOpen, setMenuOpen] = useState(false);
+  const closeMenuOnEscape = (e) => {
+    // DaisyUI keeps the menu open while anything inside has focus, so Escape releases focus
+    if (e.key === "Escape") document.activeElement?.blur();
+  };
+
   // Add a shadow and a blurred backdrop once the page scrolls under the bar
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
@@ -32,11 +39,25 @@ const Navbar = () => {
       <div className="navbar align-element min-h-[4.5rem] px-5 sm:px-8">
         <div className="navbar-start gap-x-2">
           {/* DROPDOWN */}
-          <div className="dropdown">
-            <label tabIndex={0} role="button" aria-label="Open menu" className="btn btn-ghost btn-circle lg:hidden">
+          <div
+            className="dropdown"
+            onFocus={() => setMenuOpen(true)}
+            onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && setMenuOpen(false)}
+            onKeyDown={closeMenuOnEscape}
+          >
+            <label
+              tabIndex={0}
+              role="button"
+              aria-label="Menu"
+              aria-haspopup="true"
+              aria-expanded={menuOpen}
+              aria-controls="mobile-menu"
+              className="btn btn-ghost btn-circle lg:hidden"
+            >
               <FaBarsStaggered className="h-5 w-5" aria-hidden="true" />
             </label>
             <ul
+              id="mobile-menu"
               tabIndex={0}
               className="menu dropdown-content z-[1] mt-3 w-56 rounded-box bg-base-200 p-3 shadow-xl"
             >

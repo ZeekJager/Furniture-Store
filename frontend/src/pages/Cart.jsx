@@ -1,8 +1,10 @@
 import { useSelector } from 'react-redux';
 import { CartItemsList, SectionTitle, CartTotals, EmptyState } from '../components';
 import { Link } from 'react-router-dom';
+import { usePageTitle } from '../utils';
 
 const Cart = () => {
+  usePageTitle('Cart');
   const user = useSelector((state) => state.userState.user);
   const numItemsInCart = useSelector((state) => state.cartState.numItemsInCart);
 
@@ -17,7 +19,7 @@ const Cart = () => {
 
   return (
     <>
-      <SectionTitle eyebrow={`${numItemsInCart} item${numItemsInCart === 1 ? '' : 's'}`} text='Shopping cart' />
+      <SectionTitle as='h1' eyebrow={`${numItemsInCart} item${numItemsInCart === 1 ? '' : 's'}`} text='Shopping cart' />
       <div className='mt-10 grid gap-10 lg:grid-cols-12'>
         <div className='lg:col-span-8'>
           <CartItemsList />

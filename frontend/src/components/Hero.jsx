@@ -63,7 +63,7 @@ const Hero = () => {
             <div key={label}>
               <dt className="sr-only">{label}</dt>
               <dd className="display text-3xl">{value}</dd>
-              <dd className="mt-1 font-mono text-[10px] uppercase tracking-[0.18em] opacity-60" aria-hidden="true">
+              <dd className="mt-1 font-mono text-[10px] uppercase tracking-[0.18em] opacity-80" aria-hidden="true">
                 {label}
               </dd>
             </div>

@@ -1,5 +1,5 @@
 import { useLoaderData } from "react-router-dom";
-import { formatPrice, generateAmountOptions } from "../utils";
+import { formatPrice, generateAmountOptions, usePageTitle } from "../utils";
 import { productQuery } from "../api/products";
 import { Link } from "react-router-dom";
 import { useState } from "react";
@@ -28,6 +28,7 @@ const SingleProduct = () => {
     freeShipping,
     stock,
   } = product;
+  usePageTitle(title);
   const [productColor, setProductColor] = useState(colors[0]);
   const [amount, setAmount] = useState(1);
 
@@ -84,7 +85,10 @@ const SingleProduct = () => {
           <p className="mt-6 flex items-baseline gap-x-3 font-mono text-2xl">
             {formatPrice(price)}
             {discount > 0 && (
-              <span className="text-base line-through opacity-50">{formatPrice(originalPrice)}</span>
+              <del className="text-base opacity-70">
+                <span className="sr-only">Original price: </span>
+                {formatPrice(originalPrice)}
+              </del>
             )}
           </p>
           <div className="mt-6 flex flex-wrap gap-2 font-mono text-[11px] uppercase tracking-[0.15em]">
