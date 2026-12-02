@@ -6,6 +6,7 @@ const FormCheckbox = ({ label, name, defaultValue, size }) => {
       </label>
       <input
         type='checkbox'
+        id={name}
         name={name}
         defaultChecked={defaultValue}
         className={`checkbox checkbox-primary ${size}`}

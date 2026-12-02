@@ -5,6 +5,7 @@ import { loginUser } from '../features/user/userSlice';
 import { useDispatch } from 'react-redux';
 import { DEMO_USER, signIn } from '../api/auth';
 import { getErrorMessage } from '../api/adapters';
+import { usePageTitle } from '../utils';
 
 export const action =
   (store) =>
@@ -24,6 +25,7 @@ export const action =
   };
 
 const Login = () => {
+  usePageTitle('Login');
   const dispatch = useDispatch();
   const navigate = useNavigate();
 

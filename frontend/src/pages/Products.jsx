@@ -1,5 +1,6 @@
 import { Filters, PaginationContainer, ProductsContainer, SectionTitle } from '../components';
 import { filterOptionsQuery, productsQuery } from '../api/products';
+import { usePageTitle } from '../utils';
 
 export const loader =
   (queryClient) =>
@@ -17,9 +18,10 @@ export const loader =
   };
 
 const Products = () => {
+  usePageTitle('Shop');
   return (
     <>
-      <SectionTitle eyebrow='The collection' text='Shop every room' />
+      <SectionTitle as='h1' eyebrow='The collection' text='Shop every room' />
       <div className='mt-10'>
         <Filters />
       </div>

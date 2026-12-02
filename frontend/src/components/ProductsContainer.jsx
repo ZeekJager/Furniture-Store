@@ -17,9 +17,9 @@ const ProductsContainer = () => {
     <>
       {/* HEADER */}
       <div className='mt-10 flex items-center justify-between border-b border-base-300 pb-5'>
-        <p className='eyebrow'>
+        <h2 className='eyebrow'>
           {totalProducts} product{totalProducts !== 1 && 's'}
-        </p>
+        </h2>
         <div className='flex gap-x-2'>
           <button
             type='button'

@@ -1,5 +1,6 @@
 import { BsGeoAlt, BsTelephone, BsEnvelope } from 'react-icons/bs';
 import Reveal, { Lines } from '../components/Reveal';
+import { usePageTitle } from '../utils';
 
 const details = [
   {
@@ -22,6 +23,7 @@ const details = [
 ];
 
 const Contact = () => {
+  usePageTitle('Contact');
   return (
     <>
       <Reveal variant='lines'>

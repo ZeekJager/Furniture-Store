@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import Reveal, { Lines } from '../components/Reveal';
 import room from '../assets/hero2.webp';
 import bedroom from '../assets/hero4.webp';
+import { usePageTitle } from '../utils';
 
 const ranges = [
   ['Home', 'Sofas, beds, wardrobes, dining sets and mattresses'],
@@ -11,6 +12,7 @@ const ranges = [
 ];
 
 const About = () => {
+  usePageTitle('About');
   return (
     <>
       <section className='grid items-end gap-10 lg:grid-cols-[1.2fr_1fr]'>

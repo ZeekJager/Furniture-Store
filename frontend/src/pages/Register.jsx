@@ -3,6 +3,7 @@ import { Form, Link, redirect } from 'react-router-dom';
 import { toast } from 'react-toastify';
 import { signUp } from '../api/auth';
 import { getErrorMessage } from '../api/adapters';
+import { usePageTitle } from '../utils';
 
 export const action = async ({ request }) => {
   const formData = await request.formData();
@@ -19,6 +20,7 @@ export const action = async ({ request }) => {
 };
 
 const Register = () => {
+  usePageTitle('Register');
   return (
     <AuthLayout lines={['Make yourself', 'at home']}>
       <Form method='POST' className='flex flex-col gap-y-4'>

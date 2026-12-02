@@ -30,7 +30,14 @@ const ProductCard = ({ product, index = 0 }) => {
           </div>
           <div className='text-right font-mono text-sm'>
             <p>{formatPrice(price)}</p>
-            {discount > 0 && <p className='text-xs line-through opacity-50'>{formatPrice(originalPrice)}</p>}
+            {discount > 0 && (
+              <p className='text-xs'>
+                <del className='opacity-70'>
+                  <span className='sr-only'>Original price: </span>
+                  {formatPrice(originalPrice)}
+                </del>
+              </p>
+            )}
           </div>
         </div>
       </Link>

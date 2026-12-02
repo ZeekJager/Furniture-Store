@@ -14,6 +14,7 @@ const FormRange = ({ label, name, size, price }) => {
       </label>
       <input
         type='range'
+        id={name}
         name={name}
         min={0}
         max={maxPrice}
@@ -22,7 +23,7 @@ const FormRange = ({ label, name, size, price }) => {
         className={`range range-primary ${size}`}
         step={step}
       />
-      <div className='mt-2 flex w-full justify-between px-1 font-mono text-[10px] uppercase tracking-wider opacity-60'>
+      <div className='mt-2 flex w-full justify-between px-1 font-mono text-[10px] uppercase tracking-wider opacity-80'>
         <span>0</span>
         <span>Max {formatPrice(maxPrice)}</span>
       </div>
