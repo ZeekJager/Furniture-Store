@@ -5,7 +5,7 @@
 
 A full-stack furniture store: a React storefront backed by a Spring Boot API, in one repository.
 
-![Deluxe Store home page: a forest-green hero reading "Quiet comfort, made to last" beside a cream sofa](docs/screenshots/home.webp)
+![Deluxe Store home page: a full-width living-room photo behind the headline "Quiet comfort, made to last"](docs/screenshots/home.webp)
 
 ## Screenshots
 
