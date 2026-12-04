@@ -5,6 +5,8 @@ services:
     name: deluxe-store-api
     runtime: docker
     plan: free
+    # Same region as the Neon database (AWS eu-central-1)
+    region: frankfurt
     rootDir: backend
     dockerfilePath: ./Dockerfile
     healthCheckPath: /api/public/categories
@@ -29,9 +31,9 @@ services:
       - key: JWT_COOKIE_SAMESITE
         value: Lax
       - key: FRONTEND_URL
-        sync: false # https://<your-site>.vercel.app
+        value: https://deluxe.zekarias.tech
       - key: IMAGE_BASE_URL
-        sync: false # https://<your-site>.vercel.app/images
+        value: https://deluxe.zekarias.tech/images
       - key: SPRING_H2_CONSOLE_ENABLED
         value: "false"
       - key: SEED_PRODUCTS
