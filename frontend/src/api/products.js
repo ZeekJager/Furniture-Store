@@ -40,16 +40,6 @@ export const productsQuery = (params) => {
   };
 };
 
-export const featuredProductsQuery = {
-  queryKey: ['featuredProducts'],
-  queryFn: async () => {
-    const { data } = await customFetch('/public/products', {
-      params: { featured: true, pageSize: 6, sortBy: 'specialPrice', sortOrder: 'desc' },
-    });
-    return data.content.map(toProduct);
-  },
-};
-
 export const productQuery = (id) => ({
   queryKey: ['singleProduct', id],
   queryFn: async () => {

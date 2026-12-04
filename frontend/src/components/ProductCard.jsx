@@ -4,11 +4,11 @@ import { formatPrice } from '../utils';
 import Reveal from './Reveal';
 
 const ProductCard = ({ product, index = 0 }) => {
-  const { id, title, price, originalPrice, discount, image, company } = product;
+  const { id, title, price, originalPrice, discount, image, company, href } = product;
   return (
     // Stagger cards in each row of three as they scroll in
     <Reveal delay={(index % 3) * 90}>
-      <Link to={`/products/${id}`} className='group block'>
+      <Link to={href ?? `/products/${id}`} className='group block'>
         <div className='relative aspect-[4/5] overflow-hidden rounded-box bg-base-200'>
           <img
             src={image}

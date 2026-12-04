@@ -8,7 +8,6 @@ import { Cart, Error, HomeLayout, Landing, Products, SingleProduct } from "./pag
 import { ErrorElement } from "./components";
 
 // loaders
-import { loader as landingLoader } from "./pages/Landing";
 import { loader as singleProductLoader } from "./pages/SingleProduct";
 import { loader as productsLoader } from "./pages/Products";
 import { store } from "./store";
@@ -31,7 +30,6 @@ const router = createBrowserRouter([
         index: true,
         element: <Landing />,
         errorElement: <ErrorElement />,
-        loader: landingLoader(queryClient),
       },
       {
         path: "products",

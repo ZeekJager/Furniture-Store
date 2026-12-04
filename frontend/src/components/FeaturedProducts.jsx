@@ -1,7 +1,8 @@
 import { Link } from 'react-router-dom';
 import { BsArrowRight } from 'react-icons/bs';
-import ProductsGrid from './ProductsGrid';
+import ProductCard from './ProductCard';
 import SectionTitle from './SectionTitle';
+import { FEATURED_PRODUCTS } from '../data/featuredProducts';
 
 const FeaturedProducts = () => {
   return (
@@ -12,7 +13,11 @@ const FeaturedProducts = () => {
           <BsArrowRight className='transition-transform group-hover:translate-x-1' aria-hidden='true' />
         </Link>
       </SectionTitle>
-      <ProductsGrid />
+      <div className='grid gap-x-6 gap-y-12 pt-12 sm:grid-cols-2 lg:grid-cols-3'>
+        {FEATURED_PRODUCTS.map((product, index) => (
+          <ProductCard key={product.id} product={product} index={index} />
+        ))}
+      </div>
     </section>
   );
 };
